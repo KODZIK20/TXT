@@ -3,966 +3,1362 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKYLINE FOUNDRY — MC Pixel Edition</title>
+  <title>NoraPack Studio — Kreator Resourcepacków Minecraft</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    :root {
+      --bg: #090c14;
+      --surface: #111827;
+      --surface-2: #1a2436;
+      --border: #26344d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-2: #fb923c;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --purple: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
-      background: #0b0f19;
-      color: #e2e8f0;
-      display: flex;
-      height: 100vh;
-      overflow: hidden;
+      background: radial-gradient(circle at top, #151f35 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
     }
-    #left-panel {
-      flex: 1;
+
+    /* Nawigacja */
+    nav {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px;
-      position: relative;
+      justify-content: space-between;
+      padding: 14px 28px;
+      background: rgba(11, 16, 28, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .header-bar {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    h1 {
-      font-size: 22px;
-      letter-spacing: 2px;
-      color: #38bdf8;
-    }
-    .badge {
-      background: #1e293b;
-      border: 1px solid #38bdf8;
-      color: #38bdf8;
-      padding: 4px 11px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-    }
-    .badge.dark-matter {
-      border-color: #c084fc;
-      color: #c084fc;
-    }
-    #sound-btn {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      padding: 4px 9px;
-      border-radius: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      font-size: 14px;
     }
-    #event-banner, #toast-banner {
-      position: absolute;
-      top: 14px;
-      background: linear-gradient(90deg, #f59e0b, #ea580c);
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 12px;
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
-      display: none;
-      animation: pulse 1s infinite alternate;
-      z-index: 10;
-    }
-    #toast-banner {
-      top: 58px;
-      background: linear-gradient(90deg, #10b981, #059669);
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
-      cursor: default;
-      animation: none;
-    }
-    @keyframes pulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.04); }
-    }
-    #boost-indicator {
-      position: absolute;
-      bottom: 12px;
-      background: #14532d;
-      border: 1px solid #4ade80;
-      color: #4ade80;
-      padding: 5px 13px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: bold;
-      display: none;
-    }
-    #grid {
+    .brand-fox {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-radius: 7px;
       display: grid;
-      gap: 8px;
-      background: #111827;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid #1e293b;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.12);
+      place-items: center;
+      font-size: 15px;
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.35);
     }
-    .tile {
-      background: #1e293b;
-      border: 1px solid #334155;
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
       border-radius: 9px;
+      font-weight: 600;
+      transition: 0.15s ease;
+      color: var(--text);
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      padding: 10px 18px;
+      font-size: 14px;
+      box-shadow: 0 4px 18px rgba(249, 115, 22, 0.3);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--accent-2); color: #fff; }
+
+    .btn-tip {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .btn-tip:hover { background: rgba(168, 85, 247, 0.28); }
+
+    /* Widoki */
+    .view { display: none; padding: 28px; max-width: 1280px; margin: 0 auto; }
+    .view.active { display: block; }
+
+    /* Home */
+    .hero {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 32px;
+      margin-bottom: 28px;
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+    .pill {
+      align-self: flex-start;
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fdba74;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
+    .hero p { color: var(--muted); max-width: 700px; font-size: 15px; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { font-size: 20px; }
+    .section-head span { color: var(--muted); font-size: 13px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .pack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pack-card-top {
+      display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .pack-card h3 { font-size: 15px; }
+    .pack-card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    /* Wybór edycji i wersji */
+    .step-header { margin-bottom: 22px; }
+    .step-header h2 { font-size: 26px; margin-bottom: 6px; }
+    .step-header p { color: var(--muted); font-size: 14px; }
+
+    .edition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .edition-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .edition-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .edition-card .ed-title { font-size: 20px; font-weight: 800; }
+    .edition-card .ed-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    .versions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .ver-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ver-btn:hover { border-color: var(--blue); background: var(--surface-2); }
+    .ver-btn strong { font-size: 16px; color: #fff; }
+    .ver-btn span { font-size: 11.5px; color: var(--muted); }
+
+    /* Edytor GUI */
+    .editor-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .editor-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge-info {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 245px 1fr 300px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .editor-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .item-list { display: flex; flex-direction: column; gap: 7px; max-height: 430px; overflow-y: auto; }
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 10px;
+      text-align: left;
+      width: 100%;
+    }
+    .item-row:hover { border-color: var(--blue); }
+    .item-row.active { border-color: var(--accent); background: rgba(249, 115, 22, 0.14); }
+    .item-row span { font-size: 13px; font-weight: 600; }
+
+    /* Środkowy panel Paint */
+    .tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .tool-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+    .tool-btn.active {
+      background: var(--accent);
+      border-color: var(--accent-2);
+      color: #fff;
+    }
+
+    .palette-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid rgba(255,255,255,0.2);
       cursor: pointer;
-      transition: 0.15s;
-      user-select: none;
-      text-align: center;
-      padding: 3px;
+    }
+    .swatch.active { border-color: #fff; transform: scale(1.12); }
+
+    .canvas-stage {
+      background:
+        linear-gradient(45deg, #1b2232 25%, transparent 25%),
+        linear-gradient(-45deg, #1b2232 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b2232 75%),
+        linear-gradient(-45deg, transparent 75%, #1b2232 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      background-color: #121724;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
       position: relative;
     }
-    .tile:hover { border-color: #38bdf8; transform: translateY(-2px); }
-    .tile.active { background: #0f2942; border-color: #38bdf8; }
-    .tile.sell-hover:hover { background: #450a0a; border-color: #f87171; }
-    .tile .lvl { font-size: 10px; color: #94a3b8; margin-top: 2px; }
-    .tile .upg { font-size: 9.5px; color: #38bdf8; margin-top: 1px; }
+    canvas#paint-canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      cursor: crosshair;
+      touch-action: none;
+    }
 
-    canvas.mc-icon {
+    canvas.mc-tex {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       display: block;
     }
-    .btn-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .btn-text {
-      display: flex;
-      flex-direction: column;
-    }
 
-    .float-text {
-      position: absolute;
-      color: #4ade80;
-      font-size: 11px;
-      font-weight: bold;
-      pointer-events: none;
-      animation: floatUp 0.9s ease-out forwards;
-    }
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-24px); }
-    }
-
-    #achievements-bar {
-      margin-top: 12px;
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
-      max-width: 540px;
-    }
-    .ach-pill {
-      background: #111827;
-      border: 1px solid #334155;
-      color: #64748b;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-    }
-    .ach-pill.unlocked {
-      border-color: #4ade80;
-      color: #4ade80;
-      background: #052e16;
-    }
-
-    #right-panel {
-      width: 385px;
-      background: #111827;
-      border-left: 1px solid #1e293b;
+    .preview-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 14px;
       display: flex;
-      flex-direction: column;
-      gap: 7px;
-      overflow-y: auto;
+      align-items: center;
+      justify-content: space-around;
     }
-    .stat-box {
-      background: #1e293b;
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-    }
-    .stat-label { font-size: 11.5px; color: #94a3b8; }
-    .stat-value { font-size: 22px; font-weight: bold; color: #38bdf8; margin-top: 1px; }
-    .btn {
-      background: #0284c7;
-      color: white;
-      border: none;
-      padding: 7px 10px;
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: var(--muted); }
+    .field input, .field textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.15s;
-      text-align: left;
-      font-size: 12px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
     }
-    .btn:hover:not(:disabled) { background: #0369a1; }
-    .btn:disabled { background: #1e293b; color: #64748b; border: 1px solid #334155; cursor: not-allowed; }
-    .btn.selected { outline: 2px solid #38bdf8; background: #0369a1; }
-    .btn.rank-btn { background: #7c3aed; }
-    .btn.rank-btn:hover:not(:disabled) { background: #6d28d9; }
-    .btn.prestige-btn { background: linear-gradient(90deg, #9333ea, #c026d3); }
-    .btn.lab-btn { background: #4c1d95; border: 1px solid #7e22ce; }
-    .btn.lab-btn:hover:not(:disabled) { background: #5b21b6; }
-    .btn.sell-mode { background: #334155; color: #fca5a5; }
-    .btn.sell-mode.active { background: #b91c1c; color: white; outline: 2px solid #f87171; }
-    .btn.danger { background: #1e293b; color: #f87171; text-align: center; margin-top: 6px; border: 1px solid #334155; }
-    .btn.danger:hover { background: #7f1d1d; color: white; }
-    .btn small { display: block; font-weight: normal; opacity: 0.88; margin-top: 1px; font-size: 11px; }
-    .section-title { font-size: 10.5px; text-transform: uppercase; color: #94a3b8; letter-spacing: 1px; margin-top: 3px; }
+    .field input:focus, .field textarea:focus { border-color: var(--blue); }
+
+    pre#meta-output {
+      background: #070a11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 11px;
+      color: #a5f3fc;
+      max-height: 130px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Modal TIP */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .modal p { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .tip-box {
+      background: var(--surface-2);
+      border: 1px dashed rgba(168, 85, 247, 0.6);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: #e9d5ff;
+    }
   </style>
 </head>
 <body>
 
-  <div id="left-panel">
-    <div id="event-banner">🌠 PRZELOT STATKU HANDLOWEGO! Kliknij po bonus!</div>
-    <div id="toast-banner"></div>
+  <nav>
+    <div class="brand" onclick="showView('home')">
+      <div class="brand-fox">🦊</div>
+      <span>NoraPack Studio</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="showView('home')">Strona główna</button>
+      <button class="btn-tip" onclick="openTipModal()">💜 TIP</button>
+      <button class="btn-primary" onclick="showView('edition')">Create Resourcepack</button>
+    </div>
+  </nav>
 
-    <div class="header-bar">
-      <h1>SKYLINE FOUNDRY</h1>
-      <div class="badge" id="rank-badge">Ranga 1: Sektor Startowy</div>
-      <div class="badge dark-matter" id="dm-badge">🔮 Ciemna Materia: 0 (+0%)</div>
-      <button id="sound-btn" title="Dźwięk">🔊</button>
+  <!-- 1. STRONA GŁÓWNA -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="pill">MINECRAFT RESOURCEPACK CREATOR • JAVA &amp; BEDROCK</div>
+      <h1>Twórz własne tekstury itemów do Minecrafta i koloruj je jak w Paint.</h1>
+      <p>
+        Wybierz edycję gry, wskaż wersję Minecrafta (np. <strong>1.21.11</strong>), otwórz edytor 16x16 z realistycznymi
+        teksturami bazowymi lub wgraj własny plik PNG, pokoloruj detale i pobierz gotową teksturę oraz plik metadanych.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showView('edition')">Create Resourcepack</button>
+        <button class="btn-ghost" onclick="quickOpenEditor('Java Edition', '1.21.11')">Szybki start: Java 1.21.11</button>
+        <button class="btn-tip" onclick="openTipModal()">💜 Wesprzyj projekt (TIP)</button>
+      </div>
     </div>
 
-    <div id="grid"></div>
-    <div id="achievements-bar"></div>
-    <div id="boost-indicator">⚡ PRZECIĄŻENIE JONOWE x3 AKTYWNE (15s)</div>
-  </div>
+    <div class="section-head">
+      <h2>Gotowe bazy itemów w edytorze</h2>
+      <span>Cieniowane tekstury 16x16 inspirowane Minecraftem</span>
+    </div>
+    <div class="gallery-grid" id="home-gallery"></div>
+  </section>
 
-  <div id="right-panel">
-    <div class="stat-box">
-      <div class="stat-label">Kredyty</div>
-      <div class="stat-value" id="credits">0</div>
-      <div class="stat-label" id="cps" style="margin-top:2px;">+0 / sek</div>
+  <!-- 2. WYBÓR EDYCJI -->
+  <section id="view-edition" class="view">
+    <div class="step-header">
+      <h2>Wybierz edycję Minecrafta</h2>
+      <p>Krok 1 z 2 — od wybranej edycji zależy struktura metadanych paczki (`pack.mcmeta` vs `manifest.json`).</p>
     </div>
 
-    <button class="btn" id="manual-btn">
-      ⚡ Ręczny impuls energii
-      <small>Kliknij, aby wygenerować +<span id="click-power">1</span> Kredyt</small>
-    </button>
+    <div class="edition-grid">
+      <button class="edition-card" onclick="chooseEdition('Java Edition')">
+        <span class="tag">JAVA EDITION</span>
+        <div class="ed-title">Minecraft: Java Edition</div>
+        <div class="ed-sub">Wybierz wersję gry (np. 1.21.11, 1.21.4, 1.20.4, 1.8.9) i edytuj tekstury w formacie `assets/minecraft/textures/item/`.</div>
+      </button>
 
-    <button class="btn rank-btn" id="rank-up-btn"></button>
+      <button class="edition-card" onclick="chooseEdition('Bedrock Edition')">
+        <span class="tag">BEDROCK EDITION</span>
+        <div class="ed-title">Minecraft: Bedrock Edition</div>
+        <div class="ed-sub">Wybierz wersję Bedrock (np. 1.21.x, 1.20.x) i przygotuj paczkę zasobów z plikiem `manifest.json`.</div>
+      </button>
+    </div>
 
-    <div class="section-title">Budowa (kliknij puste pole)</div>
-    <button class="btn" id="build-extractor" onclick="selectMachine('extractor')">
-      <div class="btn-row">
-        <span class="mc-slot" data-sprite="extractor" data-size="28"></span>
-        <div class="btn-text">
-          <span>Diamentowy Kilof (Koszt: <span id="cost-extractor">10</span>)</span>
-          <small>Generuje +2 kredyty/sek</small>
+    <button class="btn-ghost" onclick="showView('home')">← Powrót na stronę główną</button>
+  </section>
+
+  <!-- 3. WYBÓR WERSJI GRY -->
+  <section id="view-version" class="view">
+    <div class="step-header">
+      <h2 id="version-heading">Wybierz wersję gry</h2>
+      <p id="version-sub">Krok 2 z 2 — wybierz wersję Minecrafta, pod którą przygotujesz paczkę.</p>
+    </div>
+
+    <div class="versions-grid" id="versions-list"></div>
+
+    <div style="margin-top: 22px;">
+      <button class="btn-ghost" onclick="showView('edition')">← Zmień edycję</button>
+    </div>
+  </section>
+
+  <!-- 4. EDYTOR GUI (PAINT) -->
+  <section id="view-editor" class="view">
+    <div class="editor-topbar">
+      <div class="editor-meta">
+        <span class="badge-info" id="meta-edition">Java Edition</span>
+        <span class="badge-info" id="meta-version">1.21.11</span>
+        <span class="badge-info" id="meta-item-name">Diamond Sword</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-ghost" onclick="showView('version')">Zmień wersję</button>
+        <button class="btn-tip" onclick="openTipModal()">💜 TIP</button>
+      </div>
+    </div>
+
+    <div class="editor-layout">
+      <!-- Lewy panel: itemy + upload PNG -->
+      <div class="panel">
+        <div class="panel-title">Itemy Minecrafta (16x16)</div>
+        <div class="item-list" id="item-list"></div>
+
+        <label class="btn-ghost" style="text-align:center; display:block;">
+          📁 Wgraj własny PNG
+          <input type="file" id="upload-png" accept="image/png" hidden />
+        </label>
+        <button class="btn-ghost" onclick="addCustomBlankItem()">+ Nowy pusty item</button>
+      </div>
+
+      <!-- Środek: Paint -->
+      <div class="panel">
+        <div class="panel-title">Edytor pikseli (jak w Paint)</div>
+
+        <div class="tools-bar">
+          <button class="tool-btn active" data-tool="pencil" onclick="setTool('pencil')">✏️ Ołówek</button>
+          <button class="tool-btn" data-tool="eraser" onclick="setTool('eraser')">🧽 Gumka</button>
+          <button class="tool-btn" data-tool="fill" onclick="setTool('fill')">🪣 Wiadro</button>
+          <button class="tool-btn" data-tool="picker" onclick="setTool('picker')">💉 Pipeta</button>
+          <button class="tool-btn" onclick="undoCanvas()">↩️ Cofnij</button>
+          <button class="tool-btn" onclick="resetCurrentItem()">🔄 Przywróć oryginał</button>
+          <button class="tool-btn" onclick="clearCanvas()">🗑️ Wyczyść</button>
+        </div>
+
+        <div class="palette-row" id="palette-row">
+          <input type="color" id="color-picker" value="#33e6f0" title="Dowolny kolor" style="width:30px;height:26px;border:none;background:none;cursor:pointer;" />
+        </div>
+
+        <div class="tools-bar" style="justify-content: space-between;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span style="font-size:12px; color:var(--muted);">Zoom:</span>
+            <button class="tool-btn" onclick="setZoom(14)">x14</button>
+            <button class="tool-btn active" id="zoom-20" onclick="setZoom(20)">x20</button>
+            <button class="tool-btn" onclick="setZoom(24)">x24</button>
+          </div>
+          <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="grid-toggle" checked onchange="renderCanvas()" />
+            Siatka pikseli
+          </label>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="paint-canvas" width="16" height="16"></canvas>
         </div>
       </div>
-    </button>
-    <button class="btn" id="build-smelter" onclick="selectMachine('smelter')">
-      <div class="btn-row">
-        <span class="mc-slot" data-sprite="smelter" data-size="28"></span>
-        <div class="btn-text">
-          <span>Piec Hutniczy (Koszt: <span id="cost-smelter">50</span>)</span>
-          <small>Generuje +12 kredytów/sek</small>
+
+      <!-- Prawy panel: podgląd i eksport -->
+      <div class="panel">
+        <div class="panel-title">Podgląd na żywo</div>
+        <div class="preview-box">
+          <div style="text-align:center;">
+            <canvas id="preview-1x" width="16" height="16" class="mc-tex" style="width:32px;height:32px;margin:0 auto 6px;"></canvas>
+            <div style="font-size:11px;color:var(--muted);">1:1 (x2)</div>
+          </div>
+          <div style="text-align:center;">
+            <canvas id="preview-4x" width="16" height="16" class="mc-tex" style="width:96px;height:96px;margin:0 auto 6px;"></canvas>
+            <div style="font-size:11px;color:var(--muted);">Podgląd w GUI</div>
+          </div>
         </div>
-      </div>
-    </button>
-    <button class="btn" id="build-reactor" onclick="selectMachine('reactor')">
-      <div class="btn-row">
-        <span class="mc-slot" data-sprite="reactor" data-size="28"></span>
-        <div class="btn-text">
-          <span>Rdzeń Redstone (Koszt: <span id="cost-reactor">400</span>)</span>
-          <small>Wymaga Rangi 2 • +75 kredytów/sek</small>
+
+        <div class="field">
+          <label>Nazwa paczki</label>
+          <input type="text" id="pack-name" value="Moja Paczka PvP" oninput="updateMetadataPreview()" />
         </div>
-      </div>
-    </button>
-    <button class="btn" id="build-core" onclick="selectMachine('core')">
-      <div class="btn-row">
-        <span class="mc-slot" data-sprite="core" data-size="28"></span>
-        <div class="btn-text">
-          <span>Blok Endu / Command (Koszt: <span id="cost-core">2500</span>)</span>
-          <small>Wymaga Rangi 3 • +420 kredytów/sek</small>
+
+        <div class="field">
+          <label>Opis paczki</label>
+          <textarea id="pack-desc" rows="2" oninput="updateMetadataPreview()">Własne tekstury itemów stworzone w NoraPack Studio</textarea>
         </div>
+
+        <button class="btn-primary" onclick="downloadTexturePNG()">⬇️ Pobierz teksturę PNG</button>
+        <button class="btn-ghost" onclick="downloadMetadataFile()">📄 Pobierz plik paczki (JSON / mcmeta)</button>
+
+        <div class="panel-title" id="meta-label">Podgląd pack.mcmeta</div>
+        <pre id="meta-output"></pre>
       </div>
-    </button>
+    </div>
+  </section>
 
-    <div class="section-title">Ulepszenia Fabryki</div>
-    <button class="btn" id="upgrade-global">
-      🚀 Overclock Sieci (Koszt: <span id="cost-upgrade">100</span>)
-      <small>Produkcja wszystkich maszyn +25%</small>
-    </button>
-    <button class="btn" id="upgrade-cheapest">
-      🤖 Auto-Inżynier: Ulepsz najtańszą (<span id="cost-cheapest">-</span>)
-      <small>Podnosi poziom najtańszej maszyny na siatce</small>
-    </button>
-
-    <div class="section-title">Prestiż i Laboratorium Ciemnej Materii</div>
-    <button class="btn prestige-btn" id="prestige-btn">
-      🔮 Prestiż: Kondensacja Materii
-      <small id="prestige-desc">Wymaga 10.0k kredytów</small>
-    </button>
-    <button class="btn lab-btn" id="lab-discount">
-      🧪 Badanie: Tańsze Maszyny (Koszt: 1 🔮)
-      <small id="lab-discount-desc">Obniża koszt budowy maszyn o 20%</small>
-    </button>
-    <button class="btn lab-btn" id="lab-expand">
-      📐 Badanie: Sektor 6x6 (Koszt: 3 🔮)
-      <small id="lab-expand-desc">Powiększa siatkę fabryki do 36 pól</small>
-    </button>
-
-    <button class="btn sell-mode" id="sell-toggle">
-      🔧 Tryb Demontażu: WYŁĄCZONY
-      <small>Włącz, aby usuwać maszyny za 50% zwrotu</small>
-    </button>
-
-    <button class="btn danger" id="reset-btn">🗑️ Pełny reset zapisu</button>
+  <!-- MODAL TIP -->
+  <div class="modal-backdrop" id="tip-modal" onclick="closeTipModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>💜 Wesprzyj projekt (TIP)</h3>
+        <button class="btn-ghost" onclick="closeTipModal()">✕</button>
+      </div>
+      <p>
+        Jeśli kreator przydaje Ci się do robienia własnych paczek tekstur do Minecrafta, możesz zostawić napiwek
+        na rozwój kolejnych itemów, animacji i funkcji eksportu.
+      </p>
+      <div class="tip-box">
+        <strong>Miejsce na Twój link do napiwku:</strong><br />
+        Podmień ten tekst w kodzie na swój link (np. Tipply / BuyCoffee / Ko-fi) lub kod wsparcia.
+      </div>
+      <button class="btn-primary" onclick="closeTipModal()">Zamknij</button>
+    </div>
   </div>
 
   <script>
-    // Pikselowe tekstury 16x16 w stylu Minecrafta (paleta kolorów: . = przezroczyste)
-    const PALETTES = {
-      extractor: {
-        d: '#1b6d78', b: '#33e6f0', h: '#9ff8ff',
-        w: '#5c3a1e', l: '#8c5828'
+    const JAVA_VERSIONS = [
+      { ver: '1.21.11', note: 'Najnowsza linia 1.21.x' },
+      { ver: '1.21.4', note: 'Wersja 1.21.4' },
+      { ver: '1.20.4', note: 'Wersja 1.20.4' },
+      { ver: '1.19.4', note: 'Wersja 1.19.4' },
+      { ver: '1.18.2', note: 'Wersja 1.18.2' },
+      { ver: '1.16.5', note: 'Klasyk 1.16.5' },
+      { ver: '1.8.9', note: 'PvP klasyk 1.8.9' }
+    ];
+
+    const BEDROCK_VERSIONS = [
+      { ver: '1.21.x', note: 'Bedrock Resource Pack' },
+      { ver: '1.20.x', note: 'Bedrock Resource Pack' }
+    ];
+
+    // Bardziej realistyczne tekstury 16x16 z cieniowaniem, krawędziami i połyskiem
+    const REALISTIC_ITEMS = {
+      diamond_sword: {
+        name: 'Diamond Sword',
+        filename: 'diamond_sword.png',
+        tag: 'PvP / Broń',
+        palette: {
+          o: '#0c2c33', // ciemny obrys
+          d: '#1b7a8a', // cień ostrza
+          b: '#35d9e8', // główny błękit diamentu
+          h: '#a8fcff', // jasny połysk / krawędź tnąca
+          g: '#7a5229', // brąz rękojeści
+          l: '#b37b3e', // jasny brąz rękojeści
+          y: '#d9a441'  // złoty/mosiężny jelec
+        },
+        grid: [
+          '..............oo',
+          '.............ohdo',
+          '............ohbdo.',
+          '...........ohbdo..',
+          '..........ohbdo...',
+          '.........ohbdo....',
+          '........ohbdo.....',
+          '.......ohbdo......',
+          '......ohbdo.......',
+          '.....oyyyyo.......',
+          '....oyboobyo......',
+          '...oggo..oggo.....',
+          '..olgo....oglo....',
+          '.ollo......ollo...',
+          '.ooo........ooo...',
+          '................'
+        ]
       },
-      smelter: {
-        s: '#6e7278', d: '#474a50', l: '#9aa0a8',
-        o: '#1a1a1d', f: '#ff7b00', y: '#ffe14d'
+      netherite_sword: {
+        name: 'Netherite Sword',
+        filename: 'netherite_sword.png',
+        tag: 'Nether / Broń',
+        palette: {
+          o: '#16121a',
+          d: '#2c2533',
+          m: '#4a4054',
+          h: '#8b7a9e',
+          v: '#9d4edd',
+          g: '#5c3b24',
+          l: '#8c5d3b'
+        },
+        grid: [
+          '..............oo',
+          '.............omho',
+          '............omvdo.',
+          '...........ommdo..',
+          '..........ommdo...',
+          '.........ommdo....',
+          '........ommdo.....',
+          '.......ommdo......',
+          '......ommdo.......',
+          '.....oddddo.......',
+          '....odmoomdo......',
+          '...oggo..oggo.....',
+          '..olgo....oglo....',
+          '.ollo......ollo...',
+          '.ooo........ooo...',
+          '................'
+        ]
       },
-      reactor: {
-        s: '#5b5e63', d: '#36383c', r: '#b81414',
-        g: '#ff2a2a', p: '#ff8585'
+      golden_apple: {
+        name: 'Golden Apple',
+        filename: 'golden_apple.png',
+        tag: 'Jedzenie / PvP',
+        palette: {
+          o: '#5e3408',
+          d: '#c77d14',
+          g: '#f7b924',
+          l: '#ffe566',
+          w: '#fff9cc',
+          s: '#4a2e16',
+          e: '#2d8a3e'
+        },
+        grid: [
+          '.......oo.oo....',
+          '......oeeoo....o',
+          '.....oeeo..so..o',
+          '....oooolgggooo.',
+          '...ogwllggggggdo',
+          '..ogllggggggggdd',
+          '..ogggggggggggdd',
+          '..ogggggggggggdd',
+          '..odggggggggggdd',
+          '...oddgggggggddd',
+          '...odddgggggdddd',
+          '....odddddddddd.',
+          '.....ooooooooo..',
+          '................',
+          '................',
+          '................'
+        ]
       },
-      core: {
-        n: '#2d2338', p: '#6b3fa0', m: '#b465ff',
-        c: '#e2b8ff', g: '#d98a3c'
+      ender_pearl: {
+        name: 'Ender Pearl',
+        filename: 'ender_pearl.png',
+        tag: 'End / Mobilność',
+        palette: {
+          o: '#071a18',
+          d: '#0d4f48',
+          t: '#169686',
+          b: '#2ee6cf',
+          w: '#b8fff6',
+          p: '#2b1647'
+        },
+        grid: [
+          '................',
+          '.....oooooo.....',
+          '...ooddddddoo...',
+          '..odttbbbbttdo..',
+          '.odtbwwbbbbttdo.',
+          '.odtbbbbbbbbttdo',
+          'ootbbbbppbbbbtoo',
+          'odtbppppppppbbdo',
+          'odtbppppppppbbdo',
+          'ootbbbbppbbbbtoo',
+          '.odtbbbbbbbbttdo',
+          '.odttbbbbbbttddo',
+          '..oodddddddddoo.',
+          '...ooooooooooo..',
+          '................',
+          '................'
+        ]
+      },
+      diamond_pickaxe: {
+        name: 'Diamond Pickaxe',
+        filename: 'diamond_pickaxe.png',
+        tag: 'Narzędzia',
+        palette: {
+          o: '#0c2c33',
+          d: '#1b7a8a',
+          b: '#35d9e8',
+          h: '#a8fcff',
+          g: '#7a5229',
+          l: '#b37b3e'
+        },
+        grid: [
+          '....oooooooo....',
+          '..oohbbbbbbhoo..',
+          '.ohbbddddddbbho.',
+          '.obdd......ddbo.',
+          '.odd........ddo.',
+          '..oo...oo...oo..',
+          '......olgo......',
+          '......oggo......',
+          '......olgo......',
+          '......oggo......',
+          '......olgo......',
+          '......oggo......',
+          '......olgo......',
+          '......oggo......',
+          '.......oo.......',
+          '................'
+        ]
+      },
+      shield: {
+        name: 'Shield',
+        filename: 'shield.png',
+        tag: 'Obrona',
+        palette: {
+          o: '#2b180a',
+          d: '#6e421d',
+          w: '#9e622e',
+          l: '#c48345',
+          s: '#8f9ba8',
+          h: '#dce4ed'
+        },
+        grid: [
+          '...oooooooooo...',
+          '..olwwwwwwwwlo..',
+          '..owsssssssswo..',
+          '..owsllllllswo..',
+          '..owsllllllswo..',
+          '..owsllllllswo..',
+          '..owsllllllswo..',
+          '..owsllllllswo..',
+          '..owsssssssswo..',
+          '..owddddddddwo..',
+          '...owddddddwo...',
+          '...oowddddwoo...',
+          '....oowddwoo....',
+          '.....oowwoo.....',
+          '......oooo......',
+          '................'
+        ]
       }
     };
 
-    const SPRITES = {
-      extractor: [
-        '.....bbbbbb.....',
-        '....bbbbbbbb....',
-        '...bbbddddbbb...',
-        '..bbb......bbb..',
-        '.hbb........bbh.',
-        '................',
-        '.......ll.......',
-        '.......lw.......',
-        '.......lw.......',
-        '.......lw.......',
-        '.......lw.......',
-        '.......lw.......',
-        '.......lw.......',
-        '.......ww.......',
-        '................',
-        '................'
-      ],
-      smelter: [
-        '.ssssssssssssss.',
-        'slllllllllllllls',
-        'slssssssssssssls',
-        'slssddddddddssls',
-        'slssddddddddssls',
-        'slssddoooooodsls',
-        'slssdofffffoodls',
-        'slssdoffyyffodls',
-        'slssdofyyyyfodls',
-        'slssdofffffoodls',
-        'slssdooooooodsls',
-        'slssddddddddssls',
-        'slssssssssssssls',
-        'sdddddddddddddd.',
-        '.dddddddddddddd.',
-        '................'
-      ],
-      reactor: [
-        'ssssssssssssssss',
-        'sllssssssssssdds',
-        'slssrrrrrrrrssds',
-        'slssrggggggrssds',
-        'slssrggggggrssds',
-        'slssrggppggrssds',
-        'slssrggggggrssds',
-        'slssrggggggrssds',
-        'slssrggggggrssds',
-        'slssrggggggrssds',
-        'slssrggggggrssds',
-        'slssrggggggrssds',
-        'slssrggggggrssds',
-        'slssrrrrrrrrssds',
-        'sdddddddddddddd.',
-        '................'
-      ],
-      core: [
-        'gggggggggggggggg',
-        'gnnnnnnnnnnnnnng',
-        'gnppppppppppppng',
-        'gnppmmmmmmmmppng',
-        'gnppmmccccmmppng',
-        'gnppmmccccmmppng',
-        'gnppmmmmmmmmppng',
-        'gnppmmccccmmppng',
-        'gnppmmccccmmppng',
-        'gnppmmmmmmmmppng',
-        'gnppppppppppppng',
-        'gnnnnnnnnnnnnnng',
-        'gggggggggggggggg',
-        'gddddddddddddddg',
-        'gddddddddddddddg',
-        '................'
-      ]
+    const SWATCHES = [
+      '#35d9e8', '#a8fcff', '#1b7a8a',
+      '#f7b924', '#ffe566', '#c77d14',
+      '#ef4444', '#22c55e', '#a855f7',
+      '#8c5d3b', '#475569', '#f8fafc', '#0f172a'
+    ];
+
+    let appState = {
+      edition: 'Java Edition',
+      version: '1.21.11',
+      selectedItemKey: 'diamond_sword',
+      tool: 'pencil',
+      color: '#35d9e8',
+      zoom: 20,
+      customItems: {},
+      itemBuffers: {},
+      history: {}
     };
 
-    function createPixelCanvas(type, pxSize = 36) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 16;
-      canvas.height = 16;
-      canvas.style.width = pxSize + 'px';
-      canvas.style.height = pxSize + 'px';
-      canvas.className = 'mc-icon';
-
-      const ctx = canvas.getContext('2d');
-      const rows = SPRITES[type];
-      const pal = PALETTES[type];
-      if (!rows || !pal) return canvas;
-
+    function buildInitialBuffer(item) {
+      const buf = Array.from({ length: 16 }, () => Array(16).fill(null));
       for (let y = 0; y < 16; y++) {
-        const row = rows[y];
         for (let x = 0; x < 16; x++) {
-          const ch = row[x];
-          if (ch !== '.' && pal[ch]) {
-            ctx.fillStyle = pal[ch];
+          const ch = item.grid[y][x];
+          if (ch !== '.' && item.palette[ch]) {
+            buf[y][x] = item.palette[ch];
+          }
+        }
+      }
+      return buf;
+    }
+
+    function getAllItems() {
+      return { ...REALISTIC_ITEMS, ...appState.customItems };
+    }
+
+    function ensureBuffer(key) {
+      if (!appState.itemBuffers[key]) {
+        const item = getAllItems()[key];
+        appState.itemBuffers[key] = buildInitialBuffer(item);
+      }
+      if (!appState.history[key]) {
+        appState.history[key] = [];
+      }
+      return appState.itemBuffers[key];
+    }
+
+    function cloneBuffer(buf) {
+      return buf.map(row => [...row]);
+    }
+
+    function pushHistory(key) {
+      const buf = ensureBuffer(key);
+      appState.history[key].push(cloneBuffer(buf));
+      if (appState.history[key].length > 25) appState.history[key].shift();
+    }
+
+    function renderMiniIcon(key, pxSize = 40) {
+      const c = document.createElement('canvas');
+      c.width = 16;
+      c.height = 16;
+      c.style.width = pxSize + 'px';
+      c.style.height = pxSize + 'px';
+      c.className = 'mc-tex';
+      const ctx = c.getContext('2d');
+      const buf = ensureBuffer(key);
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          if (buf[y][x]) {
+            ctx.fillStyle = buf[y][x];
             ctx.fillRect(x, y, 1, 1);
           }
         }
       }
-      return canvas;
+      return c;
     }
 
-    function hydrateButtonIcons() {
-      document.querySelectorAll('.mc-slot').forEach(slot => {
-        const type = slot.dataset.sprite;
-        const size = Number(slot.dataset.size) || 28;
-        slot.innerHTML = '';
-        slot.appendChild(createPixelCanvas(type, size));
+    function showView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      if (name === 'home') renderHomeGallery();
+      if (name === 'version') renderVersions();
+      if (name === 'editor') syncEditor();
+    }
+
+    function chooseEdition(ed) {
+      appState.edition = ed;
+      appState.version = ed === 'Java Edition' ? '1.21.11' : '1.21.x';
+      showView('version');
+    }
+
+    function quickOpenEditor(ed, ver) {
+      appState.edition = ed;
+      appState.version = ver;
+      showView('editor');
+    }
+
+    function renderVersions() {
+      const list = document.getElementById('versions-list');
+      document.getElementById('version-heading').textContent = `Wybierz wersję — ${appState.edition}`;
+      const versions = appState.edition === 'Java Edition' ? JAVA_VERSIONS : BEDROCK_VERSIONS;
+      list.innerHTML = '';
+      versions.forEach(v => {
+        const btn = document.createElement('button');
+        btn.className = 'ver-btn';
+        btn.innerHTML = `<strong>${v.ver}</strong><span>${v.note}</span>`;
+        btn.onclick = () => {
+          appState.version = v.ver;
+          showView('editor');
+        };
+        list.appendChild(btn);
       });
     }
 
-    const defaultState = {
-      credits: 10,
-      darkMatter: 0,
-      rank: 1,
-      selectedBuild: 'extractor',
-      globalMult: 1,
-      upgradeCost: 100,
-      costs: { extractor: 10, smelter: 50, reactor: 400, core: 2500 },
-      grid: Array(25).fill(null),
-      achievements: [],
-      lab: { discount: false, expanded: false },
-      lastSave: Date.now()
-    };
+    function renderHomeGallery() {
+      const gal = document.getElementById('home-gallery');
+      gal.innerHTML = '';
+      Object.entries(REALISTIC_ITEMS).forEach(([key, item]) => {
+        const card = document.createElement('div');
+        card.className = 'pack-card';
+        const top = document.createElement('div');
+        top.className = 'pack-card-top';
+        top.appendChild(renderMiniIcon(key, 48));
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = item.tag;
+        top.appendChild(tag);
 
-    let saved = JSON.parse(localStorage.getItem('skyline_save'));
-    let state = saved
-      ? { ...structuredClone(defaultState), ...saved, lab: { ...defaultState.lab, ...(saved.lab || {}) } }
-      : structuredClone(defaultState);
+        const title = document.createElement('h3');
+        title.textContent = item.name;
 
-    const expectedSize = state.lab.expanded ? 36 : 25;
-    if (!Array.isArray(state.grid)) {
-      state.grid = Array(expectedSize).fill(null);
-    } else if (state.grid.length < expectedSize) {
-      state.grid = state.grid.concat(Array(expectedSize - state.grid.length).fill(null));
+        const desc = document.createElement('p');
+        desc.textContent = 'Cieniowana baza 16x16 do edycji w Paint lub eksportu jako ' + item.filename;
+
+        const btn = document.createElement('button');
+        btn.className = 'btn-ghost';
+        btn.textContent = 'Edytuj w Java 1.21.11 →';
+        btn.onclick = () => {
+          appState.selectedItemKey = key;
+          quickOpenEditor('Java Edition', '1.21.11');
+        };
+
+        card.append(top, title, desc, btn);
+        gal.appendChild(card);
+      });
     }
 
-    let sellMode = false;
-    let soundOn = true;
-    let tempBoost = 1;
-    let boostTimer = 0;
-
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playTone(freq, duration = 0.08, type = 'sine') {
-      if (!soundOn) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
+    function renderItemList() {
+      const list = document.getElementById('item-list');
+      list.innerHTML = '';
+      const items = getAllItems();
+      Object.entries(items).forEach(([key, item]) => {
+        const btn = document.createElement('button');
+        btn.className = 'item-row' + (key === appState.selectedItemKey ? ' active' : '');
+        btn.appendChild(renderMiniIcon(key, 32));
+        const span = document.createElement('span');
+        span.textContent = item.name;
+        btn.appendChild(span);
+        btn.onclick = () => {
+          appState.selectedItemKey = key;
+          syncEditor();
+        };
+        list.appendChild(btn);
+      });
     }
 
-    const ranks = [
-      { name: 'Sektor Startowy', nextCost: 300, desc: 'Odblokuje Rdzeń Redstone + stały mnożnik x1.5' },
-      { name: 'Orbitalna Odlewnia', nextCost: 2000, desc: 'Odblokuje Blok Endu / Command + stały mnożnik x2' },
-      { name: 'Podniebna Cytadela', nextCost: 15000, desc: 'Maksymalna technologia + stały mnożnik x3' },
-      { name: 'Imperium Chmur (MAX)', nextCost: null, desc: 'Osiągnięto najwyższą rangę fabryki!' }
-    ];
-
-    const machines = {
-      extractor: { name: 'Diamentowy Kilof', rate: 2, baseCost: 10, reqRank: 1 },
-      smelter: { name: 'Piec Hutniczy', rate: 12, baseCost: 50, reqRank: 1 },
-      reactor: { name: 'Rdzeń Redstone', rate: 75, baseCost: 400, reqRank: 2 },
-      core: { name: 'Blok Endu', rate: 420, baseCost: 2500, reqRank: 3 }
-    };
-
-    const achievementsList = [
-      { id: 'first_build', label: '🏗️ Pierwsza maszyna', check: () => state.grid.some(c => c !== null) },
-      { id: 'ten_machines', label: '🏭 10 maszyn', check: () => state.grid.filter(c => c !== null).length >= 10 },
-      { id: 'full_grid', label: '🔥 Pełna fabryka', check: () => state.grid.filter(c => c !== null).length === state.grid.length },
-      { id: 'rich', label: '💰 50k kredytów', check: () => state.credits >= 50000 },
-      { id: 'prestiged', label: '🔮 Pierwszy Prestiż', check: () => state.darkMatter > 0 || state.lab.discount || state.lab.expanded }
-    ];
-
-    function showToast(msg) {
-      const t = document.getElementById('toast-banner');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 4000);
+    function setTool(t) {
+      appState.tool = t;
+      document.querySelectorAll('.tool-btn[data-tool]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tool === t);
+      });
     }
 
-    function checkAchievements() {
-      let changed = false;
-      achievementsList.forEach(a => {
-        if (!state.achievements.includes(a.id) && a.check()) {
-          state.achievements.push(a.id);
-          showToast(`🏅 Osiągnięcie: ${a.label}`);
-          playTone(880, 0.2, 'triangle');
-          changed = true;
+    function setZoom(z) {
+      appState.zoom = z;
+      renderCanvas();
+    }
+
+    function renderPalette() {
+      const row = document.getElementById('palette-row');
+      const picker = document.getElementById('color-picker');
+      [...row.querySelectorAll('.swatch')].forEach(el => el.remove());
+
+      SWATCHES.forEach(hex => {
+        const sw = document.createElement('div');
+        sw.className = 'swatch' + (appState.color.toLowerCase() === hex.toLowerCase() ? ' active' : '');
+        sw.style.background = hex;
+        sw.onclick = () => {
+          appState.color = hex;
+          picker.value = hex;
+          setTool('pencil');
+          renderPalette();
+        };
+        row.insertBefore(sw, picker);
+      });
+    }
+
+    const paintCanvas = document.getElementById('paint-canvas');
+    const paintCtx = paintCanvas.getContext('2d');
+    let isDrawing = false;
+    let strokeSaved = false;
+
+    function getCellFromEvent(e) {
+      const rect = paintCanvas.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - rect.left) / rect.width) * 16);
+      const y = Math.floor(((e.clientY - rect.top) / rect.height) * 16);
+      if (x < 0 || y < 0 || x >= 16 || y >= 16) return null;
+      return { x, y };
+    }
+
+    function floodFill(buf, startX, startY, newColor) {
+      const targetColor = buf[startY][startX];
+      if (targetColor === newColor) return;
+      const stack = [[startX, startY]];
+      const visited = new Set();
+
+      while (stack.length) {
+        const [x, y] = stack.pop();
+        const k = `${x},${y}`;
+        if (visited.has(k)) continue;
+        visited.add(k);
+        if (x < 0 || y < 0 || x >= 16 || y >= 16) continue;
+        if (buf[y][x] !== targetColor) continue;
+        buf[y][x] = newColor;
+        stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+      }
+    }
+
+    function applyToolAt(x, y) {
+      const key = appState.selectedItemKey;
+      const buf = ensureBuffer(key);
+
+      if (appState.tool === 'pencil') {
+        buf[y][x] = appState.color;
+      } else if (appState.tool === 'eraser') {
+        buf[y][x] = null;
+      } else if (appState.tool === 'picker') {
+        const picked = buf[y][x];
+        if (picked) {
+          appState.color = picked;
+          document.getElementById('color-picker').value = picked;
+          setTool('pencil');
+          renderPalette();
         }
-      });
-      if (changed) renderAchievements();
+        return;
+      } else if (appState.tool === 'fill') {
+        floodFill(buf, x, y, appState.color);
+      }
+      renderCanvas();
+      renderPreviews();
+      renderItemList();
     }
 
-    function renderAchievements() {
-      const bar = document.getElementById('achievements-bar');
-      bar.innerHTML = '';
-      achievementsList.forEach(a => {
-        const unlocked = state.achievements.includes(a.id);
-        const div = document.createElement('div');
-        div.className = 'ach-pill' + (unlocked ? ' unlocked' : '');
-        div.textContent = a.label;
-        bar.appendChild(div);
-      });
+    paintCanvas.addEventListener('pointerdown', (e) => {
+      const pos = getCellFromEvent(e);
+      if (!pos) return;
+      const key = appState.selectedItemKey;
+      if (!strokeSaved) {
+        pushHistory(key);
+        strokeSaved = true;
+      }
+      if (appState.tool === 'pencil' || appState.tool === 'eraser') {
+        isDrawing = true;
+      }
+      applyToolAt(pos.x, pos.y);
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      const pos = getCellFromEvent(e);
+      if (!pos) return;
+      applyToolAt(pos.x, pos.y);
+    });
+
+    window.addEventListener('pointerup', () => {
+      isDrawing = false;
+      strokeSaved = false;
+    });
+
+    function renderCanvas() {
+      const sizePx = 16 * appState.zoom;
+      paintCanvas.style.width = sizePx + 'px';
+      paintCanvas.style.height = sizePx + 'px';
+
+      paintCtx.clearRect(0, 0, 16, 16);
+      const buf = ensureBuffer(appState.selectedItemKey);
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          if (buf[y][x]) {
+            paintCtx.fillStyle = buf[y][x];
+            paintCtx.fillRect(x, y, 1, 1);
+          }
+        }
+      }
+
+      // Siatka rysowana na dodatkowym nakładanym canvasie o rozdzielczości siatki
+      let gridOverlay = document.getElementById('grid-overlay');
+      if (!gridOverlay) {
+        gridOverlay = document.createElement('canvas');
+        gridOverlay.id = 'grid-overlay';
+        gridOverlay.style.position = 'absolute';
+        gridOverlay.style.pointerEvents = 'none';
+        paintCanvas.parentElement.appendChild(gridOverlay);
+      }
+      gridOverlay.width = sizePx;
+      gridOverlay.height = sizePx;
+      gridOverlay.style.width = sizePx + 'px';
+      gridOverlay.style.height = sizePx + 'px';
+
+      const gctx = gridOverlay.getContext('2d');
+      gctx.clearRect(0, 0, sizePx, sizePx);
+      if (document.getElementById('grid-toggle').checked) {
+        gctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        gctx.lineWidth = 1;
+        for (let i = 1; i < 16; i++) {
+          const p = i * appState.zoom + 0.5;
+          gctx.beginPath(); gctx.moveTo(p, 0); gctx.lineTo(p, sizePx); gctx.stroke();
+          gctx.beginPath(); gctx.moveTo(0, p); gctx.lineTo(sizePx, p); gctx.stroke();
+        }
+      }
     }
 
-    const gridEl = document.getElementById('grid');
-
-    function getMachineCost(type) {
-      const mult = state.lab.discount ? 0.8 : 1;
-      return Math.floor(state.costs[type] * mult);
-    }
-
-    function getUpgradeCost(cell) {
-      return Math.floor(machines[cell.type].rate * 10 * Math.pow(1.65, cell.level));
-    }
-
-    function getCheapestUpgrade() {
-      let bestIdx = -1;
-      let bestCost = Infinity;
-      state.grid.forEach((cell, idx) => {
-        if (cell) {
-          const c = getUpgradeCost(cell);
-          if (c < bestCost) {
-            bestCost = c;
-            bestIdx = idx;
+    function renderPreviews() {
+      const buf = ensureBuffer(appState.selectedItemKey);
+      ['preview-1x', 'preview-4x'].forEach(id => {
+        const c = document.getElementById(id);
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, 16, 16);
+        for (let y = 0; y < 16; y++) {
+          for (let x = 0; x < 16; x++) {
+            if (buf[y][x]) {
+              ctx.fillStyle = buf[y][x];
+              ctx.fillRect(x, y, 1, 1);
+            }
           }
         }
       });
-      return { idx: bestIdx, cost: bestCost };
     }
 
-    function selectMachine(type) {
-      if (state.rank < machines[type].reqRank) return;
-      sellMode = false;
-      state.selectedBuild = type;
-      playTone(420, 0.05);
-      renderGrid();
-      updateUI();
+    function undoCanvas() {
+      const key = appState.selectedItemKey;
+      const hist = appState.history[key];
+      if (!hist || hist.length === 0) return;
+      appState.itemBuffers[key] = hist.pop();
+      renderCanvas();
+      renderPreviews();
+      renderItemList();
     }
 
-    function spawnFloat(tileEl, text, color = '#4ade80') {
-      const span = document.createElement('span');
-      span.className = 'float-text';
-      span.style.color = color;
-      span.textContent = text;
-      tileEl.appendChild(span);
-      setTimeout(() => span.remove(), 900);
+    function resetCurrentItem() {
+      const key = appState.selectedItemKey;
+      const base = getAllItems()[key];
+      if (!base) return;
+      pushHistory(key);
+      appState.itemBuffers[key] = buildInitialBuffer(base);
+      renderCanvas();
+      renderPreviews();
+      renderItemList();
     }
 
-    function renderGrid() {
-      const cols = state.lab.expanded ? 6 : 5;
-      const size = state.lab.expanded ? 74 : 84;
-      const iconSize = state.lab.expanded ? 34 : 40;
-      gridEl.style.gridTemplateColumns = `repeat(${cols}, ${size}px)`;
-      gridEl.style.gridTemplateRows = `repeat(${cols}, ${size}px)`;
-      gridEl.innerHTML = '';
-
-      state.grid.forEach((cell, idx) => {
-        const div = document.createElement('div');
-        div.className = 'tile' + (cell ? ' active' : '') + (cell && sellMode ? ' sell-hover' : '');
-        div.id = `tile-${idx}`;
-        if (cell) {
-          const upgCost = getUpgradeCost(cell);
-          div.appendChild(createPixelCanvas(cell.type, iconSize));
-
-          const lvlEl = document.createElement('div');
-          lvlEl.className = 'lvl';
-          lvlEl.textContent = `Poz. ${cell.level}`;
-
-          const upgEl = document.createElement('div');
-          upgEl.className = 'upg';
-          upgEl.textContent = sellMode ? '🗑️ Usuń' : '⬆ ' + formatNum(upgCost);
-
-          div.appendChild(lvlEl);
-          div.appendChild(upgEl);
-        } else {
-          div.innerHTML = `<div style="color:#475569;font-size:17px;">+</div>`;
-        }
-        div.onclick = () => handleTileClick(idx);
-        gridEl.appendChild(div);
-      });
+    function clearCanvas() {
+      const key = appState.selectedItemKey;
+      pushHistory(key);
+      appState.itemBuffers[key] = Array.from({ length: 16 }, () => Array(16).fill(null));
+      renderCanvas();
+      renderPreviews();
+      renderItemList();
     }
 
-    function handleTileClick(idx) {
-      const cell = state.grid[idx];
-      if (sellMode && cell) {
-        const refund = Math.floor(machines[cell.type].baseCost * 0.5 * cell.level);
-        state.credits += refund;
-        state.grid[idx] = null;
-        playTone(220, 0.12, 'sawtooth');
-        renderGrid();
-        updateUI();
-        saveGame();
-        return;
-      }
-
-      if (!cell) {
-        const type = state.selectedBuild;
-        if (state.rank < machines[type].reqRank) return;
-        const cost = getMachineCost(type);
-        if (state.credits >= cost) {
-          state.credits -= cost;
-          state.grid[idx] = { type, level: 1 };
-          state.costs[type] = Math.floor(state.costs[type] * 1.28);
-          playTone(520, 0.08, 'triangle');
-          renderGrid();
-          updateUI();
-          saveGame();
-        }
-      } else {
-        const upgCost = getUpgradeCost(cell);
-        if (state.credits >= upgCost) {
-          state.credits -= upgCost;
-          cell.level++;
-          playTone(660, 0.08, 'triangle');
-          renderGrid();
-          updateUI();
-          saveGame();
-        }
-      }
+    function addCustomBlankItem() {
+      const idx = Object.keys(appState.customItems).length + 1;
+      const key = 'custom_item_' + idx;
+      const emptyGrid = Array(16).fill('................');
+      appState.customItems[key] = {
+        name: `Custom Item ${idx}`,
+        filename: `custom_item_${idx}.png`,
+        tag: 'Własny',
+        palette: {},
+        grid: emptyGrid
+      };
+      appState.selectedItemKey = key;
+      syncEditor();
     }
 
-    function getRankMult() {
-      if (state.rank === 2) return 1.5;
-      if (state.rank === 3) return 3;
-      if (state.rank >= 4) return 9;
+    document.getElementById('upload-png').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const temp = document.createElement('canvas');
+          temp.width = 16;
+          temp.height = 16;
+          const tctx = temp.getContext('2d');
+          tctx.clearRect(0, 0, 16, 16);
+          tctx.drawImage(img, 0, 0, 16, 16);
+          const data = tctx.getImageData(0, 0, 16, 16).data;
+          const buf = Array.from({ length: 16 }, () => Array(16).fill(null));
+          for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+              const i = (y * 16 + x) * 4;
+              const a = data[i + 3];
+              if (a > 20) {
+                const hex = '#' + [data[i], data[i + 1], data[i + 2]]
+                  .map(v => v.toString(16).padStart(2, '0')).join('');
+                buf[y][x] = hex;
+              }
+            }
+          }
+          const baseName = file.name.replace(/\.png$/i, '') || 'uploaded_item';
+          const key = 'upload_' + Date.now();
+          appState.customItems[key] = {
+            name: baseName,
+            filename: `${baseName}.png`,
+            tag: 'Upload',
+            palette: {},
+            grid: Array(16).fill('................')
+          };
+          appState.itemBuffers[key] = buf;
+          appState.history[key] = [];
+          appState.selectedItemKey = key;
+          syncEditor();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('color-picker').addEventListener('input', (e) => {
+      appState.color = e.target.value;
+      setTool('pencil');
+      renderPalette();
+    });
+
+    function getPackFormatForJava(ver) {
+      if (ver.startsWith('1.21')) return 46;
+      if (ver.startsWith('1.20')) return 22;
+      if (ver.startsWith('1.19')) return 13;
+      if (ver.startsWith('1.18')) return 8;
+      if (ver.startsWith('1.16')) return 6;
       return 1;
     }
 
-    function getDarkMatterMult() {
-      return 1 + (state.darkMatter * 0.25);
-    }
+    function updateMetadataPreview() {
+      const name = document.getElementById('pack-name').value.trim() || 'Moja Paczka';
+      const desc = document.getElementById('pack-desc').value.trim() || 'Resourcepack';
+      const labelEl = document.getElementById('meta-label');
+      const outEl = document.getElementById('meta-output');
 
-    function getIncomePerSec() {
-      let total = 0;
-      state.grid.forEach(cell => {
-        if (cell) total += machines[cell.type].rate * cell.level;
-      });
-      return total * state.globalMult * getRankMult() * getDarkMatterMult() * tempBoost;
-    }
-
-    function getPendingDarkMatter() {
-      if (state.credits < 10000) return 0;
-      return Math.floor(Math.sqrt(state.credits / 10000));
-    }
-
-    function formatNum(n) {
-      if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
-      if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
-      if (n >= 1e3) return (n / 1e3).toFixed(1) + 'k';
-      return Math.floor(n);
-    }
-
-    function updateUI() {
-      const rInfo = ranks[state.rank - 1];
-      document.getElementById('rank-badge').textContent = `Ranga ${state.rank}: ${rInfo.name}`;
-      document.getElementById('dm-badge').textContent = `🔮 Ciemna Materia: ${state.darkMatter} (+${state.darkMatter * 25}%)`;
-      document.getElementById('credits').textContent = formatNum(state.credits);
-      document.getElementById('cps').textContent = `+${formatNum(getIncomePerSec())} / sek`;
-      document.getElementById('click-power').textContent = formatNum(Math.max(1, getIncomePerSec() * 0.15));
-
-      const rankBtn = document.getElementById('rank-up-btn');
-      if (rInfo.nextCost) {
-        rankBtn.innerHTML = `🏆 Awansuj Rangę (Koszt: ${formatNum(rInfo.nextCost)})<small>${rInfo.desc}</small>`;
-        rankBtn.disabled = state.credits < rInfo.nextCost;
+      if (appState.edition === 'Java Edition') {
+        labelEl.textContent = `Podgląd pack.mcmeta (${appState.version})`;
+        const meta = {
+          pack: {
+            pack_format: getPackFormatForJava(appState.version),
+            description: `${desc} [${appState.version}]`
+          }
+        };
+        outEl.textContent = JSON.stringify(meta, null, 2);
       } else {
-        rankBtn.innerHTML = `👑 Maksymalna Ranga Osiągnięta<small>${rInfo.desc}</small>`;
-        rankBtn.disabled = true;
-      }
-
-      ['extractor', 'smelter', 'reactor', 'core'].forEach(type => {
-        const btn = document.getElementById(`build-${type}`);
-        const locked = state.rank < machines[type].reqRank;
-        const cost = getMachineCost(type);
-        document.getElementById(`cost-${type}`).textContent = formatNum(cost);
-        btn.disabled = locked || state.credits < cost;
-        btn.classList.toggle('selected', state.selectedBuild === type && !locked && !sellMode);
-      });
-
-      document.getElementById('cost-upgrade').textContent = formatNum(state.upgradeCost);
-      document.getElementById('upgrade-global').disabled = state.credits < state.upgradeCost;
-
-      const cheapest = getCheapestUpgrade();
-      const cheapBtn = document.getElementById('upgrade-cheapest');
-      if (cheapest.idx === -1) {
-        document.getElementById('cost-cheapest').textContent = 'brak maszyn';
-        cheapBtn.disabled = true;
-      } else {
-        document.getElementById('cost-cheapest').textContent = formatNum(cheapest.cost);
-        cheapBtn.disabled = state.credits < cheapest.cost;
-      }
-
-      const pendingDM = getPendingDarkMatter();
-      const prestigeBtn = document.getElementById('prestige-btn');
-      prestigeBtn.disabled = pendingDM < 1;
-      document.getElementById('prestige-desc').textContent = pendingDM >= 1
-        ? `Resetuj fabrykę za +${pendingDM} Ciemnej Materii (+${pendingDM * 25}% na stałe!)`
-        : `Wymaga 10.0k kredytów`;
-
-      const labDiscBtn = document.getElementById('lab-discount');
-      if (state.lab.discount) {
-        labDiscBtn.disabled = true;
-        labDiscBtn.innerHTML = `🧪 Badanie: Tańsze Maszyny (ODBLOKOWANE)<small>Koszt budowy maszyn obniżony o 20%</small>`;
-      } else {
-        labDiscBtn.disabled = state.darkMatter < 1;
-      }
-
-      const labExpBtn = document.getElementById('lab-expand');
-      if (state.lab.expanded) {
-        labExpBtn.disabled = true;
-        labExpBtn.innerHTML = `📐 Badanie: Sektor 6x6 (ODBLOKOWANE)<small>Siatka fabryki ma teraz 36 pól</small>`;
-      } else {
-        labExpBtn.disabled = state.darkMatter < 3;
-      }
-
-      const sellBtn = document.getElementById('sell-toggle');
-      sellBtn.classList.toggle('active', sellMode);
-      sellBtn.innerHTML = sellMode
-        ? `🔧 Tryb Demontażu: WŁĄCZONY<small>Kliknij maszynę na planszy, aby ją usunąć</small>`
-        : `🔧 Tryb Demontażu: WYŁĄCZONY<small>Włącz, aby usuwać maszyny za 50% zwrotu</small>`;
-
-      const boostEl = document.getElementById('boost-indicator');
-      if (boostTimer > 0) {
-        boostEl.style.display = 'block';
-        boostEl.textContent = `⚡ PRZECIĄŻENIE JONOWE x3 AKTYWNE (${boostTimer}s)`;
-      } else {
-        boostEl.style.display = 'none';
+        labelEl.textContent = `Podgląd manifest.json (${appState.version})`;
+        const manifest = {
+          format_version: 2,
+          header: {
+            name,
+            description: `${desc} (${appState.version})`,
+            uuid: '11111111-1111-4111-8111-111111111111',
+            version: [1, 0, 0],
+            min_engine_version: [1, 20, 0]
+          },
+          modules: [
+            {
+              type: 'resources',
+              uuid: '22222222-2222-4222-8222-222222222222',
+              version: [1, 0, 0]
+            }
+          ]
+        };
+        outEl.textContent = JSON.stringify(manifest, null, 2);
       }
     }
 
-    document.getElementById('manual-btn').onclick = () => {
-      const gain = Math.max(1, getIncomePerSec() * 0.15);
-      state.credits += gain;
-      playTone(340, 0.04);
-      updateUI();
-    };
-
-    document.getElementById('rank-up-btn').onclick = () => {
-      const rInfo = ranks[state.rank - 1];
-      if (rInfo.nextCost && state.credits >= rInfo.nextCost) {
-        state.credits -= rInfo.nextCost;
-        state.rank++;
-        playTone(780, 0.25, 'triangle');
-        updateUI();
-        saveGame();
-      }
-    };
-
-    document.getElementById('upgrade-global').onclick = () => {
-      if (state.credits >= state.upgradeCost) {
-        state.credits -= state.upgradeCost;
-        state.globalMult *= 1.25;
-        state.upgradeCost = Math.floor(state.upgradeCost * 2.2);
-        playTone(600, 0.12);
-        updateUI();
-        saveGame();
-      }
-    };
-
-    document.getElementById('upgrade-cheapest').onclick = () => {
-      const cheapest = getCheapestUpgrade();
-      if (cheapest.idx !== -1 && state.credits >= cheapest.cost) {
-        state.credits -= cheapest.cost;
-        state.grid[cheapest.idx].level++;
-        playTone(680, 0.08, 'triangle');
-        renderGrid();
-        updateUI();
-        saveGame();
-      }
-    };
-
-    document.getElementById('lab-discount').onclick = () => {
-      if (!state.lab.discount && state.darkMatter >= 1) {
-        state.darkMatter -= 1;
-        state.lab.discount = true;
-        playTone(840, 0.2, 'triangle');
-        showToast('🧪 Odblokowano: Tańsze Maszyny (-20%)');
-        checkAchievements();
-        updateUI();
-        saveGame();
-      }
-    };
-
-    document.getElementById('lab-expand').onclick = () => {
-      if (!state.lab.expanded && state.darkMatter >= 3) {
-        state.darkMatter -= 3;
-        state.lab.expanded = true;
-        if (state.grid.length < 36) {
-          state.grid = state.grid.concat(Array(36 - state.grid.length).fill(null));
+    function downloadTexturePNG() {
+      const item = getAllItems()[appState.selectedItemKey];
+      const buf = ensureBuffer(appState.selectedItemKey);
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = 16;
+      exportCanvas.height = 16;
+      const ctx = exportCanvas.getContext('2d');
+      for (let y = 0; y < 16; y++) {
+        for (let x = 0; x < 16; x++) {
+          if (buf[y][x]) {
+            ctx.fillStyle = buf[y][x];
+            ctx.fillRect(x, y, 1, 1);
+          }
         }
-        playTone(920, 0.25, 'triangle');
-        showToast('📐 Powiększono fabrykę do Sektora 6x6!');
-        checkAchievements();
-        renderGrid();
-        updateUI();
-        saveGame();
       }
-    };
-
-    document.getElementById('prestige-btn').onclick = () => {
-      const pendingDM = getPendingDarkMatter();
-      if (pendingDM < 1) return;
-      if (confirm(`Zresetować fabrykę w zamian za +${pendingDM} Ciemnej Materii (+${pendingDM * 25}% stałego bonusu)?`)) {
-        const keepDM = state.darkMatter + pendingDM;
-        const keepAch = [...state.achievements];
-        const keepLab = { ...state.lab };
-        const gridSize = keepLab.expanded ? 36 : 25;
-        state = structuredClone(defaultState);
-        state.darkMatter = keepDM;
-        state.achievements = keepAch;
-        state.lab = keepLab;
-        state.grid = Array(gridSize).fill(null);
-        sellMode = false;
-        playTone(990, 0.3, 'triangle');
-        checkAchievements();
-        renderGrid();
-        renderAchievements();
-        updateUI();
-        saveGame();
-      }
-    };
-
-    document.getElementById('sell-toggle').onclick = () => {
-      sellMode = !sellMode;
-      playTone(300, 0.05);
-      renderGrid();
-      updateUI();
-    };
-
-    document.getElementById('sound-btn').onclick = () => {
-      soundOn = !soundOn;
-      document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
-    };
-
-    document.getElementById('reset-btn').onclick = () => {
-      if (confirm('Na pewno usunąć CAŁY zapis (razem z Ciemną Materią i osiągnięciami)?')) {
-        localStorage.removeItem('skyline_save');
-        state = structuredClone(defaultState);
-        sellMode = false;
-        renderGrid();
-        renderAchievements();
-        updateUI();
-      }
-    };
-
-    if (saved && saved.lastSave) {
-      const secondsAway = Math.min(7200, Math.floor((Date.now() - saved.lastSave) / 1000));
-      const offlineGain = (getIncomePerSec() * secondsAway) * 0.5;
-      if (secondsAway > 10 && offlineGain > 1) {
-        state.credits += offlineGain;
-        showToast(`💤 Zarobek offline (${secondsAway}s): +${formatNum(offlineGain)} kredytów!`);
-      }
+      const link = document.createElement('a');
+      link.download = item ? item.filename : 'texture.png';
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
     }
 
-    const eventBanner = document.getElementById('event-banner');
-    let currentEventType = null;
-
-    setInterval(() => {
-      if (eventBanner.style.display === 'block') return;
-      if (Math.random() < 0.65) {
-        currentEventType = Math.random() < 0.5 ? 'cash' : 'boost';
-        eventBanner.textContent = currentEventType === 'cash'
-          ? '🌠 ZRZUT ZAOPATRZENIA! Kliknij po +15 sek produkcji!'
-          : '⚡ BURZA JONOWA! Kliknij po produkcję x3 na 15s!';
-        eventBanner.style.display = 'block';
-        playTone(880, 0.15);
-        setTimeout(() => { eventBanner.style.display = 'none'; }, 9000);
-      }
-    }, 22000);
-
-    eventBanner.onclick = () => {
-      eventBanner.style.display = 'none';
-      playTone(950, 0.2, 'triangle');
-      if (currentEventType === 'cash') {
-        state.credits += Math.max(25, getIncomePerSec() * 15);
-      } else {
-        tempBoost = 3;
-        boostTimer = 15;
-      }
-      updateUI();
-    };
-
-    function saveGame() {
-      state.lastSave = Date.now();
-      localStorage.setItem('skyline_save', JSON.stringify(state));
+    function downloadMetadataFile() {
+      const content = document.getElementById('meta-output').textContent;
+      const filename = appState.edition === 'Java Edition' ? 'pack.mcmeta' : 'manifest.json';
+      const blob = new Blob([content], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      link.click();
+      URL.revokeObjectURL(url);
     }
 
-    setInterval(() => {
-      state.credits += getIncomePerSec() / 10;
-      updateUI();
-    }, 100);
+    function syncEditor() {
+      const item = getAllItems()[appState.selectedItemKey];
+      ensureBuffer(appState.selectedItemKey);
+      document.getElementById('meta-edition').textContent = appState.edition;
+      document.getElementById('meta-version').textContent = appState.version;
+      document.getElementById('meta-item-name').textContent = item ? item.name : 'Item';
+      renderItemList();
+      renderPalette();
+      renderCanvas();
+      renderPreviews();
+      updateMetadataPreview();
+    }
 
-    setInterval(() => {
-      if (boostTimer > 0) {
-        boostTimer--;
-        if (boostTimer === 0) tempBoost = 1;
-      }
-      const activeIndices = state.grid.map((c, i) => c ? i : -1).filter(i => i !== -1);
-      if (activeIndices.length > 0) {
-        const randIdx = activeIndices[Math.floor(Math.random() * activeIndices.length)];
-        const cell = state.grid[randIdx];
-        const val = machines[cell.type].rate * cell.level * state.globalMult * getRankMult() * getDarkMatterMult() * tempBoost;
-        const tileEl = document.getElementById(`tile-${randIdx}`);
-        if (tileEl) spawnFloat(tileEl, `+${formatNum(val)}`);
-      }
-      checkAchievements();
-      saveGame();
-    }, 1000);
+    function openTipModal() {
+      document.getElementById('tip-modal').classList.add('open');
+    }
 
-    hydrateButtonIcons();
-    renderGrid();
-    renderAchievements();
-    updateUI();
+    function closeTipModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById('tip-modal').classList.remove('open');
+    }
+
+    renderHomeGallery();
   </script>
 </body>
 </html>
