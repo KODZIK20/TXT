@@ -3,722 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoraPack Studio — Kreator Resourcepacków Minecraft</title>
+  <title>Java 1.21.11 — Edytor Tekstur</title>
   <style>
-    :root {
-      --bg: #090c14;
-      --surface: #111827;
-      --surface-2: #1a2436;
-      --border: #26344d;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f97316;
-      --accent-2: #fb923c;
-      --blue: #38bdf8;
-      --green: #22c55e;
-      --purple: #a855f7;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body {
-      background: radial-gradient(circle at top, #151f35 0%, var(--bg) 58%);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    /* Nawigacja */
-    nav {
+      background: #0b0f19;
+      color: #e2e8f0;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 28px;
-      background: rgba(11, 16, 28, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-    }
-    .brand-fox {
-      width: 28px;
-      height: 28px;
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      border-radius: 7px;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      box-shadow: 0 0 16px rgba(249, 115, 22, 0.35);
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      height: 100vh;
+      overflow: hidden;
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 9px;
-      font-weight: 600;
-      transition: 0.15s ease;
-      color: var(--text);
-    }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #ea580c);
-      padding: 10px 18px;
-      font-size: 14px;
-      box-shadow: 0 4px 18px rgba(249, 115, 22, 0.3);
-    }
-    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
-
-    .btn-ghost {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      font-size: 13px;
-    }
-    .btn-ghost:hover:not(:disabled) { border-color: var(--accent-2); color: #fff; }
-
-    .btn-tip {
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.5);
-      color: #e9d5ff;
-      padding: 9px 14px;
-      font-size: 13px;
-    }
-    .btn-tip:hover { background: rgba(168, 85, 247, 0.28); }
-
-    /* Widoki */
-    .view { display: none; padding: 28px; max-width: 1280px; margin: 0 auto; }
-    .view.active { display: block; }
-
-    /* Home */
-    .hero {
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(56, 189, 248, 0.08));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 40px 32px;
-      margin-bottom: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .pill {
-      align-self: flex-start;
-      background: rgba(249, 115, 22, 0.15);
-      border: 1px solid rgba(249, 115, 22, 0.45);
-      color: #fdba74;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; }
-    .hero p { color: var(--muted); max-width: 700px; font-size: 15px; line-height: 1.6; }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 14px;
-    }
-    .section-head h2 { font-size: 20px; }
-    .section-head span { color: var(--muted); font-size: 13px; }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
-    }
-    .pack-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .pack-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 14px;
-      border: 1px solid rgba(255,255,255,0.04);
-    }
-    .tag {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      font-weight: 700;
-    }
-    .pack-card h3 { font-size: 15px; }
-    .pack-card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-
-    /* Wybór edycji i wersji */
-    .step-header { margin-bottom: 22px; }
-    .step-header h2 { font-size: 26px; margin-bottom: 6px; }
-    .step-header p { color: var(--muted); font-size: 14px; }
-
-    .edition-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .edition-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .edition-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .edition-card .ed-title { font-size: 20px; font-weight: 800; }
-    .edition-card .ed-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
-
-    .versions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .ver-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 12px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .ver-btn:hover { border-color: var(--blue); background: var(--surface-2); }
-    .ver-btn strong { font-size: 16px; color: #fff; }
-    .ver-btn span { font-size: 11.5px; color: var(--muted); }
-
-    /* Edytor GUI */
-    .editor-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-    }
-    .editor-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .badge-info {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--blue);
-    }
-
-    .editor-layout {
-      display: grid;
-      grid-template-columns: 245px 1fr 300px;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 1020px) {
-      .editor-layout { grid-template-columns: 1fr; }
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    /* Lewy panel: lista tekstur 16x16 */
+    #left-panel {
+      width: 260px;
+      background: #111827;
+      border-right: 1px solid #1e293b;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
+      overflow-y: auto;
     }
     .panel-title {
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      font-weight: 700;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 4px;
     }
-
-    .item-list { display: flex; flex-direction: column; gap: 7px; max-height: 430px; overflow-y: auto; }
-    .item-row {
+    .tex-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 9px;
       padding: 8px 10px;
-      border-radius: 10px;
+      color: #e2e8f0;
+      cursor: pointer;
       text-align: left;
-      width: 100%;
+      font-size: 13px;
+      font-weight: 600;
     }
-    .item-row:hover { border-color: var(--blue); }
-    .item-row.active { border-color: var(--accent); background: rgba(249, 115, 22, 0.14); }
-    .item-row span { font-size: 13px; font-weight: 600; }
-
-    /* Środkowy panel Paint */
-    .tools-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-    .tool-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 7px 11px;
-      font-size: 12px;
-    }
-    .tool-btn.active {
-      background: var(--accent);
-      border-color: var(--accent-2);
+    .tex-item:hover { border-color: #38bdf8; }
+    .tex-item.active {
+      background: #0f2942;
+      border-color: #38bdf8;
       color: #fff;
     }
-
-    .palette-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 2px solid rgba(255,255,255,0.2);
-      cursor: pointer;
-    }
-    .swatch.active { border-color: #fff; transform: scale(1.12); }
-
-    .canvas-stage {
-      background:
-        linear-gradient(45deg, #1b2232 25%, transparent 25%),
-        linear-gradient(-45deg, #1b2232 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #1b2232 75%),
-        linear-gradient(-45deg, transparent 75%, #1b2232 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-      background-color: #121724;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 360px;
-      position: relative;
-    }
-    canvas#paint-canvas {
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
-      border: 2px solid #38bdf8;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
-      cursor: crosshair;
-      touch-action: none;
-    }
-
-    canvas.mc-tex {
+    canvas.px {
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       display: block;
     }
 
-    .preview-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+    /* Środek: edytor pikseli */
+    #center-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+      position: relative;
+    }
+    .top-bar {
       display: flex;
       align-items: center;
-      justify-content: space-around;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; color: var(--muted); }
-    .field input, .field textarea {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+    h1 {
+      font-size: 20px;
+      letter-spacing: 1px;
+      color: #38bdf8;
+    }
+    .badge {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #38bdf8; }
+    .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .btn.primary:hover { background: #0369a1; }
+
+    .board-wrap {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.12);
+    }
+    #editor-canvas {
+      width: 320px;
+      height: 320px;
+      border: 2px solid #334155;
+      background-color: #0b0f19;
+      background-image:
+        linear-gradient(45deg, #161e2e 25%, transparent 25%),
+        linear-gradient(-45deg, #161e2e 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #161e2e 75%),
+        linear-gradient(-45deg, transparent 75%, #161e2e 75%);
+      background-size: 40px 40px;
+      background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Prawy panel: podgląd i eksport */
+    #right-panel {
+      width: 300px;
+      background: #111827;
+      border-left: 1px solid #1e293b;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    input[type="text"] {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 13px;
-      outline: none;
-    }
-    .field input:focus, .field textarea:focus { border-color: var(--blue); }
-
-    pre#meta-output {
-      background: #070a11;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 11px;
-      color: #a5f3fc;
-      max-height: 130px;
-      overflow: auto;
-      white-space: pre-wrap;
-    }
-
-    /* Modal TIP */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      place-items: center;
-      z-index: 50;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: grid; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 440px;
-      width: 100%;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    }
-    .modal p { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
-    .tip-box {
-      background: var(--surface-2);
-      border: 1px dashed rgba(168, 85, 247, 0.6);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      color: #e9d5ff;
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="brand" onclick="showView('home')">
-      <div class="brand-fox">🦊</div>
-      <span>NoraPack Studio</span>
-    </div>
-    <div class="nav-actions">
-      <button class="btn-ghost" onclick="showView('home')">Strona główna</button>
-      <button class="btn-tip" onclick="openTipModal()">💜 TIP</button>
-      <button class="btn-primary" onclick="showView('edition')">Create Resourcepack</button>
-    </div>
-  </nav>
+  <!-- LEWA STRONA: TEKSTURY 16x16 -->
+  <aside id="left-panel">
+    <div class="panel-title">Tekstury (Java 1.21.11)</div>
+    <div id="texture-list"></div>
+  </aside>
 
-  <!-- 1. STRONA GŁÓWNA -->
-  <section id="view-home" class="view active">
-    <div class="hero">
-      <div class="pill">MINECRAFT RESOURCEPACK CREATOR • JAVA &amp; BEDROCK</div>
-      <h1>Twórz własne tekstury itemów do Minecrafta i koloruj je jak w Paint.</h1>
-      <p>
-        Wybierz edycję gry, wskaż wersję Minecrafta (np. <strong>1.21.11</strong>), otwórz edytor 16x16 z realistycznymi
-        teksturami bazowymi lub wgraj własny plik PNG, pokoloruj detale i pobierz gotową teksturę oraz plik metadanych.
-      </p>
-      <div class="hero-btns">
-        <button class="btn-primary" onclick="showView('edition')">Create Resourcepack</button>
-        <button class="btn-ghost" onclick="quickOpenEditor('Java Edition', '1.21.11')">Szybki start: Java 1.21.11</button>
-        <button class="btn-tip" onclick="openTipModal()">💜 Wesprzyj projekt (TIP)</button>
-      </div>
+  <!-- ŚRODEK: RYSOWANIE / KOLOROWANIE -->
+  <main id="center-panel">
+    <div class="top-bar">
+      <h1 id="current-title">Diamond Sword</h1>
+      <span class="badge">Java 1.21.11</span>
     </div>
 
-    <div class="section-head">
-      <h2>Gotowe bazy itemów w edytorze</h2>
-      <span>Cieniowane tekstury 16x16 inspirowane Minecraftem</span>
-    </div>
-    <div class="gallery-grid" id="home-gallery"></div>
-  </section>
-
-  <!-- 2. WYBÓR EDYCJI -->
-  <section id="view-edition" class="view">
-    <div class="step-header">
-      <h2>Wybierz edycję Minecrafta</h2>
-      <p>Krok 1 z 2 — od wybranej edycji zależy struktura metadanych paczki (`pack.mcmeta` vs `manifest.json`).</p>
+    <div class="toolbar">
+      <button class="btn active" id="tool-pen" onclick="setTool('pen')">Ołówek</button>
+      <button class="btn" id="tool-eraser" onclick="setTool('eraser')">Gumka</button>
+      <button class="btn" id="tool-fill" onclick="setTool('fill')">Wiadro</button>
+      <input type="color" id="color-input" value="#33e6f0" style="width:32px;height:30px;border:none;background:none;cursor:pointer;" />
+      <button class="btn" onclick="resetTex()">Reset</button>
     </div>
 
-    <div class="edition-grid">
-      <button class="edition-card" onclick="chooseEdition('Java Edition')">
-        <span class="tag">JAVA EDITION</span>
-        <div class="ed-title">Minecraft: Java Edition</div>
-        <div class="ed-sub">Wybierz wersję gry (np. 1.21.11, 1.21.4, 1.20.4, 1.8.9) i edytuj tekstury w formacie `assets/minecraft/textures/item/`.</div>
-      </button>
+    <div class="board-wrap">
+      <canvas id="editor-canvas" width="16" height="16" class="px"></canvas>
+    </div>
+  </main>
 
-      <button class="edition-card" onclick="chooseEdition('Bedrock Edition')">
-        <span class="tag">BEDROCK EDITION</span>
-        <div class="ed-title">Minecraft: Bedrock Edition</div>
-        <div class="ed-sub">Wybierz wersję Bedrock (np. 1.21.x, 1.20.x) i przygotuj paczkę zasobów z plikiem `manifest.json`.</div>
-      </button>
+  <!-- PRAWA STRONA: PODGLĄD I POBIERANIE -->
+  <aside id="right-panel">
+    <div class="panel-title">Podgląd</div>
+    <div class="box">
+      <canvas id="prev-small" width="16" height="16" class="px" style="width:32px;height:32px;"></canvas>
+      <canvas id="prev-big" width="16" height="16" class="px" style="width:96px;height:96px;"></canvas>
     </div>
 
-    <button class="btn-ghost" onclick="showView('home')">← Powrót na stronę główną</button>
-  </section>
+    <div class="panel-title">Nazwa paczki</div>
+    <input type="text" id="pack-name" value="Moja Paczka 1.21.11" />
 
-  <!-- 3. WYBÓR WERSJI GRY -->
-  <section id="view-version" class="view">
-    <div class="step-header">
-      <h2 id="version-heading">Wybierz wersję gry</h2>
-      <p id="version-sub">Krok 2 z 2 — wybierz wersję Minecrafta, pod którą przygotujesz paczkę.</p>
-    </div>
-
-    <div class="versions-grid" id="versions-list"></div>
-
-    <div style="margin-top: 22px;">
-      <button class="btn-ghost" onclick="showView('edition')">← Zmień edycję</button>
-    </div>
-  </section>
-
-  <!-- 4. EDYTOR GUI (PAINT) -->
-  <section id="view-editor" class="view">
-    <div class="editor-topbar">
-      <div class="editor-meta">
-        <span class="badge-info" id="meta-edition">Java Edition</span>
-        <span class="badge-info" id="meta-version">1.21.11</span>
-        <span class="badge-info" id="meta-item-name">Diamond Sword</span>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn-ghost" onclick="showView('version')">Zmień wersję</button>
-        <button class="btn-tip" onclick="openTipModal()">💜 TIP</button>
-      </div>
-    </div>
-
-    <div class="editor-layout">
-      <!-- Lewy panel: itemy + upload PNG -->
-      <div class="panel">
-        <div class="panel-title">Itemy Minecrafta (16x16)</div>
-        <div class="item-list" id="item-list"></div>
-
-        <label class="btn-ghost" style="text-align:center; display:block;">
-          📁 Wgraj własny PNG
-          <input type="file" id="upload-png" accept="image/png" hidden />
-        </label>
-        <button class="btn-ghost" onclick="addCustomBlankItem()">+ Nowy pusty item</button>
-      </div>
-
-      <!-- Środek: Paint -->
-      <div class="panel">
-        <div class="panel-title">Edytor pikseli (jak w Paint)</div>
-
-        <div class="tools-bar">
-          <button class="tool-btn active" data-tool="pencil" onclick="setTool('pencil')">✏️ Ołówek</button>
-          <button class="tool-btn" data-tool="eraser" onclick="setTool('eraser')">🧽 Gumka</button>
-          <button class="tool-btn" data-tool="fill" onclick="setTool('fill')">🪣 Wiadro</button>
-          <button class="tool-btn" data-tool="picker" onclick="setTool('picker')">💉 Pipeta</button>
-          <button class="tool-btn" onclick="undoCanvas()">↩️ Cofnij</button>
-          <button class="tool-btn" onclick="resetCurrentItem()">🔄 Przywróć oryginał</button>
-          <button class="tool-btn" onclick="clearCanvas()">🗑️ Wyczyść</button>
-        </div>
-
-        <div class="palette-row" id="palette-row">
-          <input type="color" id="color-picker" value="#33e6f0" title="Dowolny kolor" style="width:30px;height:26px;border:none;background:none;cursor:pointer;" />
-        </div>
-
-        <div class="tools-bar" style="justify-content: space-between;">
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span style="font-size:12px; color:var(--muted);">Zoom:</span>
-            <button class="tool-btn" onclick="setZoom(14)">x14</button>
-            <button class="tool-btn active" id="zoom-20" onclick="setZoom(20)">x20</button>
-            <button class="tool-btn" onclick="setZoom(24)">x24</button>
-          </div>
-          <label style="font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
-            <input type="checkbox" id="grid-toggle" checked onchange="renderCanvas()" />
-            Siatka pikseli
-          </label>
-        </div>
-
-        <div class="canvas-stage">
-          <canvas id="paint-canvas" width="16" height="16"></canvas>
-        </div>
-      </div>
-
-      <!-- Prawy panel: podgląd i eksport -->
-      <div class="panel">
-        <div class="panel-title">Podgląd na żywo</div>
-        <div class="preview-box">
-          <div style="text-align:center;">
-            <canvas id="preview-1x" width="16" height="16" class="mc-tex" style="width:32px;height:32px;margin:0 auto 6px;"></canvas>
-            <div style="font-size:11px;color:var(--muted);">1:1 (x2)</div>
-          </div>
-          <div style="text-align:center;">
-            <canvas id="preview-4x" width="16" height="16" class="mc-tex" style="width:96px;height:96px;margin:0 auto 6px;"></canvas>
-            <div style="font-size:11px;color:var(--muted);">Podgląd w GUI</div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Nazwa paczki</label>
-          <input type="text" id="pack-name" value="Moja Paczka PvP" oninput="updateMetadataPreview()" />
-        </div>
-
-        <div class="field">
-          <label>Opis paczki</label>
-          <textarea id="pack-desc" rows="2" oninput="updateMetadataPreview()">Własne tekstury itemów stworzone w NoraPack Studio</textarea>
-        </div>
-
-        <button class="btn-primary" onclick="downloadTexturePNG()">⬇️ Pobierz teksturę PNG</button>
-        <button class="btn-ghost" onclick="downloadMetadataFile()">📄 Pobierz plik paczki (JSON / mcmeta)</button>
-
-        <div class="panel-title" id="meta-label">Podgląd pack.mcmeta</div>
-        <pre id="meta-output"></pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- MODAL TIP -->
-  <div class="modal-backdrop" id="tip-modal" onclick="closeTipModal(event)">
-    <div class="modal" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>💜 Wesprzyj projekt (TIP)</h3>
-        <button class="btn-ghost" onclick="closeTipModal()">✕</button>
-      </div>
-      <p>
-        Jeśli kreator przydaje Ci się do robienia własnych paczek tekstur do Minecrafta, możesz zostawić napiwek
-        na rozwój kolejnych itemów, animacji i funkcji eksportu.
-      </p>
-      <div class="tip-box">
-        <strong>Miejsce na Twój link do napiwku:</strong><br />
-        Podmień ten tekst w kodzie na swój link (np. Tipply / BuyCoffee / Ko-fi) lub kod wsparcia.
-      </div>
-      <button class="btn-primary" onclick="closeTipModal()">Zamknij</button>
-    </div>
-  </div>
+    <button class="btn primary" onclick="exportPng()">Pobierz PNG</button>
+    <button class="btn" onclick="exportMcmeta()">Pobierz pack.mcmeta</button>
+  </aside>
 
   <script>
-    const JAVA_VERSIONS = [
-      { ver: '1.21.11', note: 'Najnowsza linia 1.21.x' },
-      { ver: '1.21.4', note: 'Wersja 1.21.4' },
-      { ver: '1.20.4', note: 'Wersja 1.20.4' },
-      { ver: '1.19.4', note: 'Wersja 1.19.4' },
-      { ver: '1.18.2', note: 'Wersja 1.18.2' },
-      { ver: '1.16.5', note: 'Klasyk 1.16.5' },
-      { ver: '1.8.9', note: 'PvP klasyk 1.8.9' }
-    ];
-
-    const BEDROCK_VERSIONS = [
-      { ver: '1.21.x', note: 'Bedrock Resource Pack' },
-      { ver: '1.20.x', note: 'Bedrock Resource Pack' }
-    ];
-
-    // Bardziej realistyczne tekstury 16x16 z cieniowaniem, krawędziami i połyskiem
-    const REALISTIC_ITEMS = {
+    // Klasyczne, płaskie pikselowe sprite'y 16x16 bez gradientów i szumu
+    const TEXTURES = {
       diamond_sword: {
         name: 'Diamond Sword',
-        filename: 'diamond_sword.png',
-        tag: 'PvP / Broń',
-        palette: {
-          o: '#0c2c33', // ciemny obrys
-          d: '#1b7a8a', // cień ostrza
-          b: '#35d9e8', // główny błękit diamentu
-          h: '#a8fcff', // jasny połysk / krawędź tnąca
-          g: '#7a5229', // brąz rękojeści
-          l: '#b37b3e', // jasny brąz rękojeści
-          y: '#d9a441'  // złoty/mosiężny jelec
+        file: 'diamond_sword.png',
+        colors: {
+          o: '#162429',
+          b: '#33e6f0',
+          l: '#8cf7ff',
+          d: '#209ba6',
+          h: '#7c5228',
+          g: '#e3b23c'
         },
         grid: [
           '..............oo',
-          '.............ohdo',
-          '............ohbdo.',
-          '...........ohbdo..',
-          '..........ohbdo...',
-          '.........ohbdo....',
-          '........ohbdo.....',
-          '.......ohbdo......',
-          '......ohbdo.......',
-          '.....oyyyyo.......',
-          '....oyboobyo......',
-          '...oggo..oggo.....',
-          '..olgo....oglo....',
-          '.ollo......ollo...',
-          '.ooo........ooo...',
+          '.............obo',
+          '............oblo',
+          '...........obbdo',
+          '..........obbdo.',
+          '.........obbdo..',
+          '........obbdo...',
+          '.......obbdo....',
+          '......obbdo.....',
+          '.....oggggo.....',
+          '....ogboobgo....',
+          '...ohho..ohho...',
+          '..ohho....ohho..',
+          '.ohho......ohho.',
+          '.ooo........ooo.',
           '................'
         ]
       },
-      netherite_sword: {
-        name: 'Netherite Sword',
-        filename: 'netherite_sword.png',
-        tag: 'Nether / Broń',
-        palette: {
-          o: '#16121a',
-          d: '#2c2533',
-          m: '#4a4054',
-          h: '#8b7a9e',
-          v: '#9d4edd',
-          g: '#5c3b24',
-          l: '#8c5d3b'
+      diamond_pickaxe: {
+        name: 'Diamond Pickaxe',
+        file: 'diamond_pickaxe.png',
+        colors: {
+          o: '#162429',
+          b: '#33e6f0',
+          l: '#8cf7ff',
+          d: '#209ba6',
+          h: '#7c5228'
         },
         grid: [
-          '..............oo',
-          '.............omho',
-          '............omvdo.',
-          '...........ommdo..',
-          '..........ommdo...',
-          '.........ommdo....',
-          '........ommdo.....',
-          '.......ommdo......',
-          '......ommdo.......',
-          '.....oddddo.......',
-          '....odmoomdo......',
-          '...oggo..oggo.....',
-          '..olgo....oglo....',
-          '.ollo......ollo...',
-          '.ooo........ooo...',
+          '....oooooooo....',
+          '..oobbbbbbbboo..',
+          '.obllbbbbbbddbo.',
+          '.obbdd....ddmbo.'.replace('m', 'd'),
+          '.oddd......dddo.',
+          '..oo...oo...oo..',
+          '......ohho......',
+          '......ohho......',
+          '......ohho......',
+          '......ohho......',
+          '......ohho......',
+          '......ohho......',
+          '......ohho......',
+          '......ohho......',
+          '.......oo.......',
           '................'
         ]
       },
       golden_apple: {
         name: 'Golden Apple',
-        filename: 'golden_apple.png',
-        tag: 'Jedzenie / PvP',
-        palette: {
-          o: '#5e3408',
-          d: '#c77d14',
-          g: '#f7b924',
-          l: '#ffe566',
-          w: '#fff9cc',
-          s: '#4a2e16',
-          e: '#2d8a3e'
+        file: 'golden_apple.png',
+        colors: {
+          o: '#5c3409',
+          y: '#f5b82e',
+          l: '#fff078',
+          d: '#c98214',
+          s: '#5c3b1e',
+          g: '#389e46'
         },
         grid: [
           '.......oo.oo....',
-          '......oeeoo....o',
-          '.....oeeo..so..o',
-          '....oooolgggooo.',
-          '...ogwllggggggdo',
-          '..ogllggggggggdd',
-          '..ogggggggggggdd',
-          '..ogggggggggggdd',
-          '..odggggggggggdd',
-          '...oddgggggggddd',
-          '...odddgggggdddd',
-          '....odddddddddd.',
+          '......oggoo....o',
+          '.....oggo..so..o',
+          '....oooyyyyyooo.',
+          '...oyllyyyyyyydo',
+          '..oylyyyyyyyyydd',
+          '..oyyyyyyyyyyydd',
+          '..oyyyyyyyyyyydd',
+          '..oydyyyyyyyyddd',
+          '...oddyyyyyydddd',
+          '...odddyyyyddddd',
+          '....odddddddddo.',
           '.....ooooooooo..',
           '................',
           '................',
@@ -727,88 +303,53 @@
       },
       ender_pearl: {
         name: 'Ender Pearl',
-        filename: 'ender_pearl.png',
-        tag: 'End / Mobilność',
-        palette: {
-          o: '#071a18',
-          d: '#0d4f48',
-          t: '#169686',
-          b: '#2ee6cf',
-          w: '#b8fff6',
-          p: '#2b1647'
+        file: 'ender_pearl.png',
+        colors: {
+          o: '#091f1c',
+          t: '#1fb5a3',
+          b: '#38ebd6',
+          w: '#c4fff8',
+          p: '#2b1445'
         },
         grid: [
           '................',
           '.....oooooo.....',
-          '...ooddddddoo...',
-          '..odttbbbbttdo..',
-          '.odtbwwbbbbttdo.',
-          '.odtbbbbbbbbttdo',
+          '...oottttttoo...',
+          '..ottbbbbbbtto..',
+          '.otbwbbbbbbbtto.',
+          '.otbbbbbbbbbbtto',
           'ootbbbbppbbbbtoo',
-          'odtbppppppppbbdo',
-          'odtbppppppppbbdo',
+          'otbbbbppppbbbbto',
+          'otbbbbppppbbbbto',
           'ootbbbbppbbbbtoo',
-          '.odtbbbbbbbbttdo',
-          '.odttbbbbbbttddo',
-          '..oodddddddddoo.',
-          '...ooooooooooo..',
+          '.otbbbbbbbbbbtto',
+          '.ottbbbbbbbbttdo'.replace('d', 't'),
+          '..oottttttttoo..',
+          '...oooooooooo...',
           '................',
-          '................'
-        ]
-      },
-      diamond_pickaxe: {
-        name: 'Diamond Pickaxe',
-        filename: 'diamond_pickaxe.png',
-        tag: 'Narzędzia',
-        palette: {
-          o: '#0c2c33',
-          d: '#1b7a8a',
-          b: '#35d9e8',
-          h: '#a8fcff',
-          g: '#7a5229',
-          l: '#b37b3e'
-        },
-        grid: [
-          '....oooooooo....',
-          '..oohbbbbbbhoo..',
-          '.ohbbddddddbbho.',
-          '.obdd......ddbo.',
-          '.odd........ddo.',
-          '..oo...oo...oo..',
-          '......olgo......',
-          '......oggo......',
-          '......olgo......',
-          '......oggo......',
-          '......olgo......',
-          '......oggo......',
-          '......olgo......',
-          '......oggo......',
-          '.......oo.......',
           '................'
         ]
       },
       shield: {
         name: 'Shield',
-        filename: 'shield.png',
-        tag: 'Obrona',
-        palette: {
+        file: 'shield.png',
+        colors: {
           o: '#2b180a',
-          d: '#6e421d',
           w: '#9e622e',
-          l: '#c48345',
-          s: '#8f9ba8',
-          h: '#dce4ed'
+          d: '#6e421d',
+          i: '#9aa5b1',
+          l: '#dbe2e8'
         },
         grid: [
           '...oooooooooo...',
-          '..olwwwwwwwwlo..',
-          '..owsssssssswo..',
-          '..owsllllllswo..',
-          '..owsllllllswo..',
-          '..owsllllllswo..',
-          '..owsllllllswo..',
-          '..owsllllllswo..',
-          '..owsssssssswo..',
+          '..owwwwwwwwwwo..',
+          '..owiiiiiiiiwo..',
+          '..owilllllliwo..',
+          '..owilllllliwo..',
+          '..owilllllliwo..',
+          '..owilllllliwo..',
+          '..owilllllliwo..',
+          '..owiiiiiiiiwo..',
           '..owddddddddwo..',
           '...owddddddwo...',
           '...oowddddwoo...',
@@ -820,72 +361,38 @@
       }
     };
 
-    const SWATCHES = [
-      '#35d9e8', '#a8fcff', '#1b7a8a',
-      '#f7b924', '#ffe566', '#c77d14',
-      '#ef4444', '#22c55e', '#a855f7',
-      '#8c5d3b', '#475569', '#f8fafc', '#0f172a'
-    ];
+    let currentKey = 'diamond_sword';
+    let tool = 'pen';
+    let color = '#33e6f0';
+    let drawing = false;
+    const buffers = {};
 
-    let appState = {
-      edition: 'Java Edition',
-      version: '1.21.11',
-      selectedItemKey: 'diamond_sword',
-      tool: 'pencil',
-      color: '#35d9e8',
-      zoom: 20,
-      customItems: {},
-      itemBuffers: {},
-      history: {}
-    };
-
-    function buildInitialBuffer(item) {
+    function initBuffer(key) {
+      const t = TEXTURES[key];
       const buf = Array.from({ length: 16 }, () => Array(16).fill(null));
       for (let y = 0; y < 16; y++) {
         for (let x = 0; x < 16; x++) {
-          const ch = item.grid[y][x];
-          if (ch !== '.' && item.palette[ch]) {
-            buf[y][x] = item.palette[ch];
-          }
+          const ch = t.grid[y][x];
+          if (ch !== '.' && t.colors[ch]) buf[y][x] = t.colors[ch];
         }
       }
       return buf;
     }
 
-    function getAllItems() {
-      return { ...REALISTIC_ITEMS, ...appState.customItems };
+    function getBuf(key = currentKey) {
+      if (!buffers[key]) buffers[key] = initBuffer(key);
+      return buffers[key];
     }
 
-    function ensureBuffer(key) {
-      if (!appState.itemBuffers[key]) {
-        const item = getAllItems()[key];
-        appState.itemBuffers[key] = buildInitialBuffer(item);
-      }
-      if (!appState.history[key]) {
-        appState.history[key] = [];
-      }
-      return appState.itemBuffers[key];
-    }
-
-    function cloneBuffer(buf) {
-      return buf.map(row => [...row]);
-    }
-
-    function pushHistory(key) {
-      const buf = ensureBuffer(key);
-      appState.history[key].push(cloneBuffer(buf));
-      if (appState.history[key].length > 25) appState.history[key].shift();
-    }
-
-    function renderMiniIcon(key, pxSize = 40) {
+    function makeThumb(key, size = 32) {
       const c = document.createElement('canvas');
       c.width = 16;
       c.height = 16;
-      c.style.width = pxSize + 'px';
-      c.style.height = pxSize + 'px';
-      c.className = 'mc-tex';
+      c.style.width = size + 'px';
+      c.style.height = size + 'px';
+      c.className = 'px';
       const ctx = c.getContext('2d');
-      const buf = ensureBuffer(key);
+      const buf = getBuf(key);
       for (let y = 0; y < 16; y++) {
         for (let x = 0; x < 16; x++) {
           if (buf[y][x]) {
@@ -897,254 +404,44 @@
       return c;
     }
 
-    function showView(name) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + name).classList.add('active');
-      if (name === 'home') renderHomeGallery();
-      if (name === 'version') renderVersions();
-      if (name === 'editor') syncEditor();
-    }
-
-    function chooseEdition(ed) {
-      appState.edition = ed;
-      appState.version = ed === 'Java Edition' ? '1.21.11' : '1.21.x';
-      showView('version');
-    }
-
-    function quickOpenEditor(ed, ver) {
-      appState.edition = ed;
-      appState.version = ver;
-      showView('editor');
-    }
-
-    function renderVersions() {
-      const list = document.getElementById('versions-list');
-      document.getElementById('version-heading').textContent = `Wybierz wersję — ${appState.edition}`;
-      const versions = appState.edition === 'Java Edition' ? JAVA_VERSIONS : BEDROCK_VERSIONS;
+    function renderLeftList() {
+      const list = document.getElementById('texture-list');
       list.innerHTML = '';
-      versions.forEach(v => {
+      Object.entries(TEXTURES).forEach(([key, item]) => {
         const btn = document.createElement('button');
-        btn.className = 'ver-btn';
-        btn.innerHTML = `<strong>${v.ver}</strong><span>${v.note}</span>`;
-        btn.onclick = () => {
-          appState.version = v.ver;
-          showView('editor');
-        };
-        list.appendChild(btn);
-      });
-    }
-
-    function renderHomeGallery() {
-      const gal = document.getElementById('home-gallery');
-      gal.innerHTML = '';
-      Object.entries(REALISTIC_ITEMS).forEach(([key, item]) => {
-        const card = document.createElement('div');
-        card.className = 'pack-card';
-        const top = document.createElement('div');
-        top.className = 'pack-card-top';
-        top.appendChild(renderMiniIcon(key, 48));
-        const tag = document.createElement('span');
-        tag.className = 'tag';
-        tag.textContent = item.tag;
-        top.appendChild(tag);
-
-        const title = document.createElement('h3');
-        title.textContent = item.name;
-
-        const desc = document.createElement('p');
-        desc.textContent = 'Cieniowana baza 16x16 do edycji w Paint lub eksportu jako ' + item.filename;
-
-        const btn = document.createElement('button');
-        btn.className = 'btn-ghost';
-        btn.textContent = 'Edytuj w Java 1.21.11 →';
-        btn.onclick = () => {
-          appState.selectedItemKey = key;
-          quickOpenEditor('Java Edition', '1.21.11');
-        };
-
-        card.append(top, title, desc, btn);
-        gal.appendChild(card);
-      });
-    }
-
-    function renderItemList() {
-      const list = document.getElementById('item-list');
-      list.innerHTML = '';
-      const items = getAllItems();
-      Object.entries(items).forEach(([key, item]) => {
-        const btn = document.createElement('button');
-        btn.className = 'item-row' + (key === appState.selectedItemKey ? ' active' : '');
-        btn.appendChild(renderMiniIcon(key, 32));
+        btn.className = 'tex-item' + (key === currentKey ? ' active' : '');
+        btn.appendChild(makeThumb(key, 32));
         const span = document.createElement('span');
         span.textContent = item.name;
         btn.appendChild(span);
         btn.onclick = () => {
-          appState.selectedItemKey = key;
-          syncEditor();
+          currentKey = key;
+          document.getElementById('current-title').textContent = item.name;
+          renderAll();
         };
         list.appendChild(btn);
       });
     }
 
-    function setTool(t) {
-      appState.tool = t;
-      document.querySelectorAll('.tool-btn[data-tool]').forEach(b => {
-        b.classList.toggle('active', b.dataset.tool === t);
-      });
-    }
+    const edCanvas = document.getElementById('editor-canvas');
+    const edCtx = edCanvas.getContext('2d');
 
-    function setZoom(z) {
-      appState.zoom = z;
-      renderCanvas();
-    }
-
-    function renderPalette() {
-      const row = document.getElementById('palette-row');
-      const picker = document.getElementById('color-picker');
-      [...row.querySelectorAll('.swatch')].forEach(el => el.remove());
-
-      SWATCHES.forEach(hex => {
-        const sw = document.createElement('div');
-        sw.className = 'swatch' + (appState.color.toLowerCase() === hex.toLowerCase() ? ' active' : '');
-        sw.style.background = hex;
-        sw.onclick = () => {
-          appState.color = hex;
-          picker.value = hex;
-          setTool('pencil');
-          renderPalette();
-        };
-        row.insertBefore(sw, picker);
-      });
-    }
-
-    const paintCanvas = document.getElementById('paint-canvas');
-    const paintCtx = paintCanvas.getContext('2d');
-    let isDrawing = false;
-    let strokeSaved = false;
-
-    function getCellFromEvent(e) {
-      const rect = paintCanvas.getBoundingClientRect();
-      const x = Math.floor(((e.clientX - rect.left) / rect.width) * 16);
-      const y = Math.floor(((e.clientY - rect.top) / rect.height) * 16);
-      if (x < 0 || y < 0 || x >= 16 || y >= 16) return null;
-      return { x, y };
-    }
-
-    function floodFill(buf, startX, startY, newColor) {
-      const targetColor = buf[startY][startX];
-      if (targetColor === newColor) return;
-      const stack = [[startX, startY]];
-      const visited = new Set();
-
-      while (stack.length) {
-        const [x, y] = stack.pop();
-        const k = `${x},${y}`;
-        if (visited.has(k)) continue;
-        visited.add(k);
-        if (x < 0 || y < 0 || x >= 16 || y >= 16) continue;
-        if (buf[y][x] !== targetColor) continue;
-        buf[y][x] = newColor;
-        stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
-      }
-    }
-
-    function applyToolAt(x, y) {
-      const key = appState.selectedItemKey;
-      const buf = ensureBuffer(key);
-
-      if (appState.tool === 'pencil') {
-        buf[y][x] = appState.color;
-      } else if (appState.tool === 'eraser') {
-        buf[y][x] = null;
-      } else if (appState.tool === 'picker') {
-        const picked = buf[y][x];
-        if (picked) {
-          appState.color = picked;
-          document.getElementById('color-picker').value = picked;
-          setTool('pencil');
-          renderPalette();
-        }
-        return;
-      } else if (appState.tool === 'fill') {
-        floodFill(buf, x, y, appState.color);
-      }
-      renderCanvas();
-      renderPreviews();
-      renderItemList();
-    }
-
-    paintCanvas.addEventListener('pointerdown', (e) => {
-      const pos = getCellFromEvent(e);
-      if (!pos) return;
-      const key = appState.selectedItemKey;
-      if (!strokeSaved) {
-        pushHistory(key);
-        strokeSaved = true;
-      }
-      if (appState.tool === 'pencil' || appState.tool === 'eraser') {
-        isDrawing = true;
-      }
-      applyToolAt(pos.x, pos.y);
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!isDrawing) return;
-      const pos = getCellFromEvent(e);
-      if (!pos) return;
-      applyToolAt(pos.x, pos.y);
-    });
-
-    window.addEventListener('pointerup', () => {
-      isDrawing = false;
-      strokeSaved = false;
-    });
-
-    function renderCanvas() {
-      const sizePx = 16 * appState.zoom;
-      paintCanvas.style.width = sizePx + 'px';
-      paintCanvas.style.height = sizePx + 'px';
-
-      paintCtx.clearRect(0, 0, 16, 16);
-      const buf = ensureBuffer(appState.selectedItemKey);
+    function renderEditor() {
+      edCtx.clearRect(0, 0, 16, 16);
+      const buf = getBuf();
       for (let y = 0; y < 16; y++) {
         for (let x = 0; x < 16; x++) {
           if (buf[y][x]) {
-            paintCtx.fillStyle = buf[y][x];
-            paintCtx.fillRect(x, y, 1, 1);
+            edCtx.fillStyle = buf[y][x];
+            edCtx.fillRect(x, y, 1, 1);
           }
-        }
-      }
-
-      // Siatka rysowana na dodatkowym nakładanym canvasie o rozdzielczości siatki
-      let gridOverlay = document.getElementById('grid-overlay');
-      if (!gridOverlay) {
-        gridOverlay = document.createElement('canvas');
-        gridOverlay.id = 'grid-overlay';
-        gridOverlay.style.position = 'absolute';
-        gridOverlay.style.pointerEvents = 'none';
-        paintCanvas.parentElement.appendChild(gridOverlay);
-      }
-      gridOverlay.width = sizePx;
-      gridOverlay.height = sizePx;
-      gridOverlay.style.width = sizePx + 'px';
-      gridOverlay.style.height = sizePx + 'px';
-
-      const gctx = gridOverlay.getContext('2d');
-      gctx.clearRect(0, 0, sizePx, sizePx);
-      if (document.getElementById('grid-toggle').checked) {
-        gctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        gctx.lineWidth = 1;
-        for (let i = 1; i < 16; i++) {
-          const p = i * appState.zoom + 0.5;
-          gctx.beginPath(); gctx.moveTo(p, 0); gctx.lineTo(p, sizePx); gctx.stroke();
-          gctx.beginPath(); gctx.moveTo(0, p); gctx.lineTo(sizePx, p); gctx.stroke();
         }
       }
     }
 
     function renderPreviews() {
-      const buf = ensureBuffer(appState.selectedItemKey);
-      ['preview-1x', 'preview-4x'].forEach(id => {
+      const buf = getBuf();
+      ['prev-small', 'prev-big'].forEach(id => {
         const c = document.getElementById(id);
         const ctx = c.getContext('2d');
         ctx.clearRect(0, 0, 16, 16);
@@ -1159,157 +456,80 @@
       });
     }
 
-    function undoCanvas() {
-      const key = appState.selectedItemKey;
-      const hist = appState.history[key];
-      if (!hist || hist.length === 0) return;
-      appState.itemBuffers[key] = hist.pop();
-      renderCanvas();
+    function renderAll() {
+      renderLeftList();
+      renderEditor();
       renderPreviews();
-      renderItemList();
     }
 
-    function resetCurrentItem() {
-      const key = appState.selectedItemKey;
-      const base = getAllItems()[key];
-      if (!base) return;
-      pushHistory(key);
-      appState.itemBuffers[key] = buildInitialBuffer(base);
-      renderCanvas();
-      renderPreviews();
-      renderItemList();
+    function setTool(next) {
+      tool = next;
+      ['pen', 'eraser', 'fill'].forEach(t => {
+        document.getElementById('tool-' + t).classList.toggle('active', t === next);
+      });
     }
 
-    function clearCanvas() {
-      const key = appState.selectedItemKey;
-      pushHistory(key);
-      appState.itemBuffers[key] = Array.from({ length: 16 }, () => Array(16).fill(null));
-      renderCanvas();
-      renderPreviews();
-      renderItemList();
+    function resetTex() {
+      buffers[currentKey] = initBuffer(currentKey);
+      renderAll();
     }
 
-    function addCustomBlankItem() {
-      const idx = Object.keys(appState.customItems).length + 1;
-      const key = 'custom_item_' + idx;
-      const emptyGrid = Array(16).fill('................');
-      appState.customItems[key] = {
-        name: `Custom Item ${idx}`,
-        filename: `custom_item_${idx}.png`,
-        tag: 'Własny',
-        palette: {},
-        grid: emptyGrid
-      };
-      appState.selectedItemKey = key;
-      syncEditor();
-    }
-
-    document.getElementById('upload-png').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const temp = document.createElement('canvas');
-          temp.width = 16;
-          temp.height = 16;
-          const tctx = temp.getContext('2d');
-          tctx.clearRect(0, 0, 16, 16);
-          tctx.drawImage(img, 0, 0, 16, 16);
-          const data = tctx.getImageData(0, 0, 16, 16).data;
-          const buf = Array.from({ length: 16 }, () => Array(16).fill(null));
-          for (let y = 0; y < 16; y++) {
-            for (let x = 0; x < 16; x++) {
-              const i = (y * 16 + x) * 4;
-              const a = data[i + 3];
-              if (a > 20) {
-                const hex = '#' + [data[i], data[i + 1], data[i + 2]]
-                  .map(v => v.toString(16).padStart(2, '0')).join('');
-                buf[y][x] = hex;
-              }
-            }
-          }
-          const baseName = file.name.replace(/\.png$/i, '') || 'uploaded_item';
-          const key = 'upload_' + Date.now();
-          appState.customItems[key] = {
-            name: baseName,
-            filename: `${baseName}.png`,
-            tag: 'Upload',
-            palette: {},
-            grid: Array(16).fill('................')
-          };
-          appState.itemBuffers[key] = buf;
-          appState.history[key] = [];
-          appState.selectedItemKey = key;
-          syncEditor();
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    document.getElementById('color-picker').addEventListener('input', (e) => {
-      appState.color = e.target.value;
-      setTool('pencil');
-      renderPalette();
-    });
-
-    function getPackFormatForJava(ver) {
-      if (ver.startsWith('1.21')) return 46;
-      if (ver.startsWith('1.20')) return 22;
-      if (ver.startsWith('1.19')) return 13;
-      if (ver.startsWith('1.18')) return 8;
-      if (ver.startsWith('1.16')) return 6;
-      return 1;
-    }
-
-    function updateMetadataPreview() {
-      const name = document.getElementById('pack-name').value.trim() || 'Moja Paczka';
-      const desc = document.getElementById('pack-desc').value.trim() || 'Resourcepack';
-      const labelEl = document.getElementById('meta-label');
-      const outEl = document.getElementById('meta-output');
-
-      if (appState.edition === 'Java Edition') {
-        labelEl.textContent = `Podgląd pack.mcmeta (${appState.version})`;
-        const meta = {
-          pack: {
-            pack_format: getPackFormatForJava(appState.version),
-            description: `${desc} [${appState.version}]`
-          }
-        };
-        outEl.textContent = JSON.stringify(meta, null, 2);
-      } else {
-        labelEl.textContent = `Podgląd manifest.json (${appState.version})`;
-        const manifest = {
-          format_version: 2,
-          header: {
-            name,
-            description: `${desc} (${appState.version})`,
-            uuid: '11111111-1111-4111-8111-111111111111',
-            version: [1, 0, 0],
-            min_engine_version: [1, 20, 0]
-          },
-          modules: [
-            {
-              type: 'resources',
-              uuid: '22222222-2222-4222-8222-222222222222',
-              version: [1, 0, 0]
-            }
-          ]
-        };
-        outEl.textContent = JSON.stringify(manifest, null, 2);
+    function floodFill(buf, sx, sy, fillColor) {
+      const target = buf[sy][sx];
+      if (target === fillColor) return;
+      const stack = [[sx, sy]];
+      const seen = new Set();
+      while (stack.length) {
+        const [x, y] = stack.pop();
+        const k = x + ',' + y;
+        if (seen.has(k) || x < 0 || y < 0 || x >= 16 || y >= 16) continue;
+        seen.add(k);
+        if (buf[y][x] !== target) continue;
+        buf[y][x] = fillColor;
+        stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
       }
     }
 
-    function downloadTexturePNG() {
-      const item = getAllItems()[appState.selectedItemKey];
-      const buf = ensureBuffer(appState.selectedItemKey);
-      const exportCanvas = document.createElement('canvas');
-      exportCanvas.width = 16;
-      exportCanvas.height = 16;
-      const ctx = exportCanvas.getContext('2d');
+    function pixelCoords(e) {
+      const r = edCanvas.getBoundingClientRect();
+      const x = Math.floor(((e.clientX - r.left) / r.width) * 16);
+      const y = Math.floor(((e.clientY - r.top) / r.height) * 16);
+      if (x < 0 || y < 0 || x >= 16 || y >= 16) return null;
+      return { x, y };
+    }
+
+    function paintAt(x, y) {
+      const buf = getBuf();
+      if (tool === 'pen') buf[y][x] = color;
+      else if (tool === 'eraser') buf[y][x] = null;
+      else if (tool === 'fill') floodFill(buf, x, y, color);
+      renderAll();
+    }
+
+    edCanvas.addEventListener('pointerdown', e => {
+      const p = pixelCoords(e);
+      if (!p) return;
+      if (tool !== 'fill') drawing = true;
+      paintAt(p.x, p.y);
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      const p = pixelCoords(e);
+      if (p) paintAt(p.x, p.y);
+    });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    document.getElementById('color-input').addEventListener('input', e => {
+      color = e.target.value;
+      setTool('pen');
+    });
+
+    function exportPng() {
+      const c = document.createElement('canvas');
+      c.width = 16;
+      c.height = 16;
+      const ctx = c.getContext('2d');
+      const buf = getBuf();
       for (let y = 0; y < 16; y++) {
         for (let x = 0; x < 16; x++) {
           if (buf[y][x]) {
@@ -1318,47 +538,30 @@
           }
         }
       }
-      const link = document.createElement('a');
-      link.download = item ? item.filename : 'texture.png';
-      link.href = exportCanvas.toDataURL('image/png');
-      link.click();
+      const a = document.createElement('a');
+      a.download = TEXTURES[currentKey].file;
+      a.href = c.toDataURL('image/png');
+      a.click();
     }
 
-    function downloadMetadataFile() {
-      const content = document.getElementById('meta-output').textContent;
-      const filename = appState.edition === 'Java Edition' ? 'pack.mcmeta' : 'manifest.json';
-      const blob = new Blob([content], { type: 'application/json' });
+    function exportMcmeta() {
+      const name = document.getElementById('pack-name').value || 'Moja Paczka 1.21.11';
+      const data = JSON.stringify({
+        pack: {
+          pack_format: 46,
+          description: name + ' (Java 1.21.11)'
+        }
+      }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.download = filename;
-      link.href = url;
-      link.click();
+      const a = document.createElement('a');
+      a.download = 'pack.mcmeta';
+      a.href = url;
+      a.click();
       URL.revokeObjectURL(url);
     }
 
-    function syncEditor() {
-      const item = getAllItems()[appState.selectedItemKey];
-      ensureBuffer(appState.selectedItemKey);
-      document.getElementById('meta-edition').textContent = appState.edition;
-      document.getElementById('meta-version').textContent = appState.version;
-      document.getElementById('meta-item-name').textContent = item ? item.name : 'Item';
-      renderItemList();
-      renderPalette();
-      renderCanvas();
-      renderPreviews();
-      updateMetadataPreview();
-    }
-
-    function openTipModal() {
-      document.getElementById('tip-modal').classList.add('open');
-    }
-
-    function closeTipModal(e) {
-      if (e && e.target !== e.currentTarget) return;
-      document.getElementById('tip-modal').classList.remove('open');
-    }
-
-    renderHomeGallery();
+    renderAll();
   </script>
 </body>
 </html>
